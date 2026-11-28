@@ -1,5 +1,8 @@
 # 全站对爬虫放开。sitemap 由 scripts/build.js 每次构建重新生成（域名现读 CNAME）。
+# Content-Signal：不授权用于模型训练，但允许被搜索引擎收录、允许作为 AI 检索的输入引用。
+# 语法见 https://contentsignals.org/，必须写在对应 User-agent 组内。
 User-agent: *
+Content-Signal: ai-train=no, search=yes, ai-input=yes
 Allow: /
 
 Sitemap: https://www.stayin.top/sitemap.xml

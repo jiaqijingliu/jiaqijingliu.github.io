@@ -1,0 +1,93 @@
+<section class="arcade-page" id="game-minesweeper" data-state="ready" aria-labelledby="ms-title">
+  <svg class="ms-symbols" aria-hidden="true" width="0" height="0">
+    <symbol id="ms-flag" viewBox="0 0 24 24">
+      <path d="M5 21V3m0 18h8M5 4c5-4 8 4 15 0v10c-7 4-10-4-15 0" />
+      <path d="M5 4c5-4 8 4 15 0v10c-7 4-10-4-15 0Z" fill="currentColor" fill-opacity=".34" stroke="none" />
+    </symbol>
+    <symbol id="ms-mine" viewBox="0 0 24 24">
+      <path d="M12 1v4m0 14v4M1 12h4m14 0h4M4 4l3 3m10 10 3 3M4 20l3-3M17 7l3-3"/>
+      <circle cx="12" cy="12" r="7" fill="currentColor" fill-opacity=".3"/>
+      <path d="M9 11q.3-1.6 2-2"/>
+    </symbol>
+    <symbol id="ms-wrong" viewBox="0 0 24 24">
+      <path d="m6 6 12 12M6 18 18 6" stroke-width="2.7"/>
+    </symbol>
+  </svg>
+
+  <div class="ms-layout">
+    <div class="ms-intro">
+      <div class="ms-titlebar">
+        <svg class="ms-logo" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+          <circle cx="24" cy="24" r="21" fill="currentColor" opacity=".1" />
+          <path d="M4 24A20 20 0 0 1 24 4m0 40a20 20 0 0 0 20-20" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+          <path d="M24 24 38 10A20 20 0 0 1 44 24Z" fill="currentColor" opacity=".35"/>
+          <path d="M24 24 38 10" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+          <circle cx="24" cy="24" r="12" stroke="currentColor" stroke-opacity=".45" />
+          <circle cx="24" cy="24" r="3" fill="currentColor" />
+          <circle cx="14" cy="31" r="2.4" fill="currentColor" />
+          <circle cx="36" cy="19" r="2" fill="currentColor" />
+        </svg>
+        <h1 id="ms-title">扫雷</h1>
+        <span class="ms-size" data-size>9 × 9 · 10 雷</span>
+      </div>
+
+      <div class="ms-levels" role="group" aria-label="选择难度">
+        <button type="button" data-level="easy" aria-pressed="true" title="9 × 9，10 颗雷">初级</button>
+        <button type="button" data-level="medium" aria-pressed="false" title="12 × 12，24 颗雷">中级</button>
+        <button type="button" data-level="hard" aria-pressed="false" title="16 × 16，48 颗雷">高级</button>
+      </div>
+
+      <dl class="ms-stats">
+        <div>
+          <dt><svg class="ms-icon" aria-hidden="true"><use href="#ms-flag"/></svg>剩余雷数</dt>
+          <dd data-remaining>10</dd>
+        </div>
+        <div>
+          <dt><svg class="ms-icon" viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="14" r="8"/><path d="M9 2h6m-3 0v4m0 4v4l3 1.5m3-8 1.5-1.5"/>
+          </svg>用时</dt>
+          <dd data-elapsed>00:00</dd>
+        </div>
+        <div>
+          <dt><svg class="ms-icon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M7 3h10v6a5 5 0 0 1-10 0ZM7 5H3v2a5 5 0 0 0 5 5m9-7h4v2a5 5 0 0 1-5 5m-4 2v5m-4 2h8"/>
+          </svg>最佳</dt>
+          <dd data-best>--:--</dd>
+        </div>
+      </dl>
+    </div>
+
+    <div class="ms-frame">
+      <div class="ms-board" role="group" aria-label="扫雷棋盘" aria-describedby="ms-help"></div>
+    </div>
+
+    <div class="ms-controls">
+      <div class="ms-actions">
+        <div class="ms-modes" role="group" aria-label="单击操作">
+          <button type="button" data-mode="open" aria-pressed="true">
+            <svg class="ms-icon" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12 3a9 9 0 0 0-9 9m18 0a9 9 0 0 0-9-9M3 12a9 9 0 0 0 9 9m-1-10 10 4-4 1-1.5 4.5Z"/>
+            </svg>翻开
+          </button>
+          <button type="button" data-mode="flag" aria-pressed="false">
+            <svg class="ms-icon" aria-hidden="true"><use href="#ms-flag"/></svg>插旗
+          </button>
+        </div>
+        <button type="button" data-restart>
+          <svg class="ms-icon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M4 4v6h6M4 10a8.5 8.5 0 1 1 .7 6"/>
+          </svg>重开
+        </button>
+      </div>
+      <p class="ms-status" role="status">点击任意格开始，第一步一定安全。</p>
+      <details class="ms-guide">
+        <summary>玩法与快捷键</summary>
+        <div id="ms-help">
+          <p>数字是周围八格的雷数。翻开所有安全格即可获胜，踩到雷则本局结束。</p>
+          <p>右击或长按可插旗，再次操作可拔旗。旗数与数字相同时，点数字可翻开周围未标记的格子。插错旗也会触雷。</p>
+          <p>用方向键移动，空格或回车执行所选操作，F 键插旗或拔旗。</p>
+        </div>
+      </details>
+    </div>
+  </div>
+</section>

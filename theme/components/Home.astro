@@ -1,0 +1,100 @@
+---
+import type { Model } from "../model";
+import NoteCard from "./NoteCard.astro";
+
+interface Props { model: Model }
+const { site, posts, assets } = Astro.props.model;
+const [lead, ...rest] = posts.slice(0, site.latest);
+const approx = Math.max(1, Math.round(posts.reduce((n, p) => n + p.characters, 0) / 100)) * 100;
+const frequencies = new Map<string, number>();
+for (const { tags } of posts) for (const tag of tags) frequencies.set(tag, (frequencies.get(tag) ?? 0) + 1);
+const tags = [...frequencies].sort(([a, n], [b, m]) => m - n || a.localeCompare(b, "zh-CN"));
+---
+<header class="home-banner">
+  <picture class="home-banner__cover" aria-hidden="true">
+    <Fragment set:html={assets.coverSources} />
+    <img src="/assets/pic/background.webp" alt="" fetchpriority="high" />
+  </picture>
+  <div class="home-banner__inner">
+    <h1 class="home-banner__name" data-text={site.name}>{site.name}<svg class="home-banner__stars" viewBox="0 0 70 60" fill="currentColor" aria-hidden="true">
+        <path d="M30 7C32 24 33 26 46 29C33 31 32 34 30 51C28 34 27 31 14 29C27 26 28 24 30 7Z"/>
+        <path d="M55 0Q56 11 64 12Q56 13 55 24Q54 13 46 12Q54 11 55 0ZM8 40Q9 48 15 49Q9 50 8 58Q7 50 1 49Q7 48 8 40Z"/>
+      </svg></h1>
+    <p class="home-banner__tagline"><span class="home-banner__typed">{site.tagline}</span></p>
+    <div class="home-actions">
+      <a class="home-action home-action--read" href="/blog/">
+        <svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M12 6c-3-2-6-2.3-10-1v14c4-1.3 7-1 10 1 3-2 6-2.3 10-1V5c-4-1.3-7-1-10 1Zm0 0v14" />
+        </svg>
+        阅读笔记
+      </a>
+      <a class="home-action" href="/projects/">
+        <svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="m7.5 6.5-5.5 5.5 5.5 5.5M16.5 6.5l5.5 5.5-5.5 5.5M14 4l-4 16" />
+        </svg>
+        我的项目
+      </a>
+    </div>
+  </div>
+  <a class="home-down" href="/#notes-item" aria-label="向下浏览最新笔记" title="最新笔记">
+    <svg viewBox="0 0 32 32" aria-hidden="true" class="nav-icon">
+      <path d="m6 8 10 9L26 8" opacity=".55" />
+      <path d="m6 16 10 9 10-9" />
+    </svg>
+  </a>
+</header>
+
+<div class="home-cols" id="notes-item">
+  <div class="home-main">
+    <section class="home-notes">
+      <div class="home-section__head">
+        <h2>最新笔记</h2>
+        <a class="home-section__more" href="/blog/">全部笔记 &rarr;</a>
+      </div>
+
+      <div class="home-notes__list">
+        {lead ? <NoteCard post={lead} lead /> : <p class="home-empty">还没有发布的笔记。</p>}
+        {rest.length > 0 && <div class="note-grid">{rest.map(post => <NoteCard post={post} />)}</div>}
+      </div>
+
+    </section>
+  </div>
+
+  <aside class="home-side">
+
+    <section class="side-card side-card--me">
+      <img
+        class="me-avatar"
+        loading="lazy"
+        src="/assets/pic/avatar-96.webp"
+        srcset="/assets/pic/avatar-151.webp 1.5x"
+        alt={site.name}
+        width="96"
+        height="96"
+      />
+
+      <a class="me-name" href="/about/" aria-label={"关于 " + site.name}>{site.name}</a>
+      <p class="home-quote">{site.motto}</p>
+    </section>
+
+    <section class="side-card">
+      <h2 class="side-card__title">站点</h2>
+      <dl class="stat-list">
+        <div class="stat-list__row"><dt>笔记</dt><dd>{posts.length} 篇</dd></div>
+        <div class="stat-list__row"><dt>字数</dt><dd>约 {approx} 字</dd></div>
+        <div class="stat-list__row"><dt>最后更新</dt><dd>{posts[0]?.date || "—"}</dd></div>
+      </dl>
+    </section>
+
+    <section class="side-card">
+      <h2 class="side-card__title">标签</h2>
+
+      <div class="tag-cloud">
+        {tags.map(([tag, n]) => (
+          <a class={"tag-cloud__item tag-cloud__item--" + (n >= 3 ? "lg" : n === 2 ? "md" : "sm")}
+            href={"/blog/?tag=" + encodeURIComponent(tag)}>{tag}</a>
+        ))}
+      </div>
+    </section>
+  </aside>
+</div>

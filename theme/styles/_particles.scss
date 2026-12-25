@@ -1,0 +1,25 @@
+@use "config.scss" as c;
+
+.particle-field {
+  position: fixed;
+  top: 0;
+  left: 0;
+
+  width: 100%;
+  height: 100%;
+
+  z-index: -1;
+
+  pointer-events: none;
+
+  opacity: 0.42;
+}
+
+@include c.mobile {
+  .particle-field {
+    display: none;
+  }
+}
+
+body { isolation: isolate; }
+.at-cover .particle-field, .at-cover .star-field { visibility: hidden; }

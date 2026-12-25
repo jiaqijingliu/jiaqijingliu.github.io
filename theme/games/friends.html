@@ -1,0 +1,145 @@
+<section id="game-friends" class="arcade-page" aria-labelledby="fp-title">
+  <header class="cg-header">
+    <h1 id="fp-title">找朋友</h1>
+    <button type="button" data-action="sound" aria-label="桌面音效" aria-pressed="true" title="桌面音效">
+      <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M3 9h4l5-5v16l-5-5H3Z"/>
+        <path class="cg-on" d="M16 8q3 4 0 8m3-11q6 7 0 14"/>
+        <path class="cg-off" d="M16 9l6 6m0-6-6 6"/>
+      </svg><span>音效</span>
+    </button>
+    <button type="button" data-action="voice" aria-label="语音报牌" aria-pressed="true" title="语音报牌">
+      <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M12 3c5.7 0 10 3.6 10 8s-4.3 8-10 8l-2.5-.2L4 22l1.1-5A7.4 7.4 0 0 1 2 11c0-4.4 4.3-8 10-8Z"/>
+        <path class="cg-on" d="M8 10v2m4-5v8m4-6v4"/><path class="cg-off" d="m4 2 16 19"/>
+      </svg><span>报牌</span>
+    </button>
+    <button type="button" data-action="counter" aria-label="记牌器" aria-pressed="true" title="记牌器">
+      <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="3" y="4" width="18" height="16" rx="2.5"/>
+        <path class="cg-on" d="M7 9h10M7 13h6M7 17h4"/>
+        <path class="cg-off" d="m4 2 16 20"/>
+      </svg><span>记牌</span>
+    </button>
+    <button type="button" data-action="rules" aria-haspopup="dialog">玩法</button>
+    <button type="button" data-action="restart" aria-label="重新发牌" title="重新发牌">
+      <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M4 4v6h6M4 10a8.5 8.5 0 1 1 .7 6"/>
+      </svg><span>重新发牌</span>
+    </button>
+    <button type="button" data-action="fullscreen" aria-label="全屏" title="全屏">
+      <svg viewBox="0 0 24 24" class="nav-icon" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M3 9V3h6m6 0h6v6M3 15v6h6m6 0h6v-6"/>
+      </svg>
+      <span>全屏</span>
+    </button>
+  </header>
+  <div class="fp-table">
+    <div class="fp-opponents">
+      <div class="fp-seat" data-seat="3">
+        <svg aria-hidden="true" viewBox="0 0 64 64">
+          <circle cx="32" cy="32" r="32" fill="#9cd3a7"/>
+          <path d="M18 28Q15 8 24 10Q28 12 27 25M46 28Q49 8 40 10Q36 12 37 25" fill="#fff8ea" stroke="#4a5d48" stroke-width="2" stroke-linejoin="round"/>
+          <path d="M20 25Q19 13 23 14M44 25Q45 13 41 14" stroke="#f3a6a1" stroke-width="3" stroke-linecap="round"/>
+          <path d="M13 36Q13 21 32 21Q51 21 51 36Q51 54 32 54Q13 54 13 36Z" fill="#fff8ea"/>
+          <g fill="#354038"><circle cx="24" cy="35" r="2.4"/><circle cx="40" cy="35" r="2.4"/></g>
+          <path d="M30 39h4l-2 2.4ZM28 44q4 3.5 8 0" stroke="#354038" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M17 41h4m22 0h4" stroke="#f3a6a1" stroke-width="3" stroke-linecap="round"/>
+        </svg>
+        <div class="fp-seat-info">
+          <div class="fp-seat-top"><strong>青禾</strong><span data-role></span></div>
+          <span data-count></span>
+          <span data-action-label></span>
+        </div>
+      </div>
+      <div class="fp-seat" data-seat="2">
+        <svg aria-hidden="true" viewBox="0 0 64 64">
+          <circle cx="32" cy="32" r="32" fill="#99d3cb"/>
+          <path d="M11 19Q9 4 24 16C29 14 35 14 40 16Q55 4 53 19L55 32Q59 53 32 54 5 53 9 32Z" fill="#fcf1db"/>
+          <path d="M12 25 13 13 23 19 21 29M43 29 41 19 51 13 52 25M29 15 32 23 35 15Z" fill="#e3a55f"/>
+          <g fill="#423438"><ellipse cx="22" cy="33" rx="2" ry="3"/><ellipse cx="42" cy="33" rx="2" ry="3"/></g>
+          <path d="M27 40q2 3 5-1 3 4 5 1M30 37h4l-2 2Z" stroke="#423438" stroke-width="2" fill="none" stroke-linecap="round"/>
+          <path d="M14 40h5m26 0h5" stroke="#f5a78b" stroke-width="3" stroke-linecap="round"/>
+        </svg>
+        <div class="fp-seat-info">
+          <div class="fp-seat-top"><strong>阿岚</strong><span data-role></span></div>
+          <span data-count></span>
+          <span data-action-label></span>
+        </div>
+      </div>
+      <div class="fp-seat" data-seat="1">
+        <svg aria-hidden="true" viewBox="0 0 64 64">
+          <circle cx="32" cy="32" r="32" fill="#fed695"/>
+          <path d="M9 33 12 9 27 20H37L52 9 55 33Q56 46 32 55 8 46 9 33" fill="#bf5433"/>
+          <path d="M11 32Q12 27 14 15L21 25Q32 19 43 25L50 15 53 32 32 51Z" fill="#ec8343"/>
+          <path d="M9 33Q26 33 32 44 38 33 55 33 56 46 32 55 8 46 9 33" fill="#fff4dc"/>
+          <path d="M18 31q4-5 8 0M38 31q4-5 8 0M29 42h6l-3 3Z" stroke="#4f3027" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+        </svg>
+        <div class="fp-seat-info">
+          <div class="fp-seat-top"><strong>小舟</strong><span data-role></span></div>
+          <span data-count></span>
+          <span data-action-label></span>
+        </div>
+      </div>
+    </div>
+
+    <div class="fp-meta-bar">
+      <div class="fp-friend-pill" data-friend-pill>
+        <span class="fp-pill-k">朋友牌</span>
+        <b data-friend-card>待指定</b>
+        <span class="fp-pill-state" data-friend-state>抢庄阶段</span>
+      </div>
+      <div class="fp-mult-pill">
+        <span class="fp-pill-k">倍数</span>
+        <b data-multiplier>×1</b>
+      </div>
+    </div>
+
+    <div class="fp-center">
+      <div class="fp-caption" data-caption></div>
+      <div class="cg-stack" data-trick></div>
+      <div class="fp-status" role="status" aria-atomic="true"></div>
+    </div>
+
+    <div class="fp-controls">
+      <div data-bids>
+        <button type="button" data-bid="0">不抢</button>
+        <button type="button" data-bid="1" class="fp-main">抢庄</button>
+      </div>
+      <div data-call-bar hidden>
+        <button type="button" data-action="recommend">推荐叫牌</button>
+        <button type="button" data-action="confirm-call" class="fp-main" disabled>确认朋友牌</button>
+      </div>
+      <div data-plays hidden>
+        <button type="button" data-action="pass">不出</button>
+        <button type="button" data-action="hint">提示</button>
+        <button type="button" data-action="clear">重选</button>
+        <button type="button" data-action="play" class="fp-main">出牌</button>
+      </div>
+      <button type="button" data-action="again" class="fp-main" hidden>再来一局</button>
+    </div>
+
+    <div class="fp-self">
+      <div class="fp-self-meta">
+        <strong data-me>我的手牌</strong>
+        <span data-size></span>
+        <span data-self-call></span>
+      </div>
+      <div class="fp-counter" data-counter role="region" aria-label="两副牌外部剩余记牌器"></div>
+      <span data-selection></span>
+    </div>
+    <div class="cg-stack" data-hand role="group" aria-label="我的手牌"></div>
+  </div>
+  <p class="cg-tip">点击或划过手牌选牌；庄家叫牌阶段点选一张非王手牌即可指定暗队友。桌面端支持 H 提示、P 出牌、Backspace 不出。</p>
+  <dialog aria-labelledby="fp-guide">
+    <h2 id="fp-guide">找朋友玩法</h2>
+    <p>四人使用两副完整扑克牌（共 108 张），每人发 27 张。开局按顺序选择是否抢庄，先抢庄者坐庄；若四人均不抢，则由先手默认坐庄。</p>
+    <p><strong>叫朋友与暗队友：</strong>庄家从自己手牌中指定一张非王牌作为「朋友牌」（例如黑桃 A 或红桃 2）。持有另一张<strong>同花色同点数</strong>牌的玩家即为庄家的暗队友，在打出该牌前身份保密；打出时亮明身份进入明牌 2 打 2。若庄家手里同时持有两张该牌，则本局暗独打 1 打 3（直到庄家打完两张或局终揭晓）。</p>
+    <p><strong>普通牌型</strong>　点数从小到大为 3 至 A、2、小王、大王。可以出单张、对子、三张、三带一、三带一对、顺子、连对、飞机、飞机带单或带对。跟牌时牌型和张数须相同，点数须更大。</p>
+    <p><strong>顺子和连对</strong>　顺子至少 7 张，例如 3456789。连对至少 2 对，例如 3344。顺子、连对和飞机的连续部分都不能包含 2 和王。</p>
+    <p><strong>炸弹</strong>　4 至 8 张同点数牌组成普通炸弹，先比张数，再比点数。任意两张王都是王炸，包括两张小王、两张大王或一大一小。王炸能压所有普通炸弹，三张王组成三王炸，能压两王。四张王组成天王炸，最大。同张数的王炸不能互压。</p>
+    <p><strong>倍数</strong>　4 至 5 张普通炸弹、两王炸翻 2 倍。6 至 8 张普通炸弹、三王炸和天王炸翻 4 倍。多次出炸弹时倍数相乘。王作为三张或飞机的带牌时不翻倍，两张同色王可以作带对。</p>
+    <p><strong>胜负与结算：</strong>2 打 2 时任一方两名玩家全部出完即结束：同队包揽头游与二游为「双扣」（±4 × 倍数）；头游与三游同队为「单扣」（±2 × 倍数）；头游与末游同队为「平扣」和局（0 分）。1 打 3 独打时，只要有人率先出完即分胜负：庄家头游赢三家各 3 × 倍数，否则庄家负三家各 3 × 倍数。</p>
+    <form method="dialog"><button>继续游戏</button></form>
+  </dialog>
+</section>

@@ -1,0 +1,41 @@
+---
+import type { Model } from "../model";
+interface Props { model: Model }
+const { projects, projectCategories } = Astro.props.model;
+const groups = Object.entries(projectCategories);
+---
+<section class="cards-section" id="projects">
+  <h1>项目</h1>
+  <div class="under-line"></div>
+
+  <div class="proj-filter" role="group" aria-label="按分类筛选项目">
+    {groups.map(([key, { name }]) => (
+      <button type="button" class:list={["proj-filter__chip", {"is-active": key === "all"}]}
+          data-filter={key} aria-pressed={key === "all"}>
+        {name}<span class="proj-filter__count">{key === "all" ? projects.length : projects.filter(p => p.category === key).length}</span>
+      </button>
+    ))}
+  </div>
+  <div class="proj-cat-note" aria-live="polite">
+    {groups.map(([key, { note }]) => (
+      <p class="proj-cat-note__item" data-note-for={key} hidden={key !== "all"}>{note}</p>
+    ))}
+  </div>
+  <div class="proj-grid">
+    {projects.map(p => (
+      <a class="proj-card" href={p.url} target="_blank" rel="noopener"
+         data-category={p.category} aria-label={"打开 " + p.title + "（新标签页）"}>
+        <span class="proj-card__cover" aria-hidden="true">
+          <img class="proj-card__shot" src={p.cover} alt="" width="960" height="600" loading="lazy" decoding="async" />
+          <span class="proj-card__open">↗</span>
+        </span>
+        <div class="proj-card__body">
+          <h2 class="proj-card__title">{p.title}</h2>
+          <p class="proj-card__desc">{p.description}</p>
+          <ul class="proj-card__tags">{p.tags.map(tag => <li class="tag">{tag}</li>)}</ul>
+        </div>
+      </a>
+    ))}
+    <p class="proj-empty" hidden>这个分类下还没有项目。</p>
+  </div>
+</section>

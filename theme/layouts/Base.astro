@@ -1,0 +1,42 @@
+---
+import type { Model, Page } from "../model";
+import Header from "../components/Header.astro";
+import Footer from "../components/Footer.astro";
+import Settings from "../components/Settings.astro";
+
+interface Props { model: Model; page: Page }
+const { model: { site, assets }, page } = Astro.props;
+const { route, game } = page;
+const gameFiles = game && assets.games[game];
+---
+<!doctype html>
+<html lang={site.language} data-theme="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#101011" />
+    <Fragment set:html={page.seo} />
+    <link rel="alternate" type="application/rss+xml" title={site.name} href="/feed.xml" />
+    <link rel="icon" sizes="32x32" href="/assets/pic/favicon-32.png" />
+    <link rel="icon" sizes="192x192" href="/assets/pic/favicon-192.png" />
+    <link rel="apple-touch-icon" href="/assets/pic/apple-touch-icon.png" />
+    <link rel="preload" href={assets.logo} as="font" type="font/woff2" crossorigin />
+    <script is:inline set:html={assets.firstPaint}></script>
+    <link rel="stylesheet" href={assets.css} />
+    {route === "game" && <link rel="stylesheet" data-game-style href={assets.gameCss} />}
+    {gameFiles && <link rel="stylesheet" data-game-style href={gameFiles.css} />}
+    <noscript><style is:inline>.theme-toggle,.blog-filter,.blog-cats,.proj-filter{display:none!important}</style></noscript>
+    <script>import "../scripts/main.ts";</script>
+    {gameFiles && <script is:inline defer data-game-script src={gameFiles.js}></script>}
+  </head>
+  <body>
+    <canvas class="particle-field" aria-hidden="true"></canvas>
+    <canvas class="star-field" aria-hidden="true"></canvas>
+    <Header site={site} active={route === "post" ? "blog" : route} />
+    <main id="view" data-route={route} data-game={game}>
+      <slot />
+    </main>
+    <Footer site={site} />
+    <Settings />
+  </body>
+</html>

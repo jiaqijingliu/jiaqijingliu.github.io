@@ -1,0 +1,31 @@
+---
+import ArticleNav from "./ArticleNav.astro";
+import type { Post } from "../model";
+interface Props { post: Post; posts: Post[] }
+const { post, posts } = Astro.props;
+---
+<article class="post">
+  <a class="post__back" href="/blog/">← 返回博客</a>
+  <h1 class="post__title">{post.title}</h1>
+  <div class="post__meta">
+    <time datetime={post.date}>{post.date}</time>
+
+    {post.category && <a class="blog-cat" href={"/blog/?category=" + encodeURIComponent(post.category)}>{post.category}</a>}
+    <span class="post__read">约 {post.readTime} 分钟</span>
+    <div class="post__tags">{post.tags.map(tag => <a class="tag" href={"/blog/?tag=" + encodeURIComponent(tag)}>{tag}</a>)}</div>
+  </div>
+
+  <div class="post__body">
+    <Fragment set:html={post.toc} />
+    <div class:list={["post__content", {"has-image-width": post.imageWidth}]}
+      style={post.imageWidth ? "--post-image-width:" + post.imageWidth + "px" : undefined}
+      set:html={post.html} />
+  </div>
+
+  <p class="post__license">
+    本站所有内容版权归作者所有，保留所有权利（All rights
+    reserved）。未经许可，不得以任何形式转载、摘编或用于商业用途；引用请注明出处并附上原文链接。完整条款见
+    <a href="/copyright.html">版权声明</a>。
+  </p>
+  <ArticleNav {post} {posts} />
+</article>

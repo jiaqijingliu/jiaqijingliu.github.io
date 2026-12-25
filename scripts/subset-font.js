@@ -1,108 +1,127 @@
-/* 把霞鹜文楷（LXGW WenKai Mono Lite Medium）裁成本站真正用到的那批字。
- *
- *   npm run font:subset
- *
- * 全量字体 13.1 MB —— 一个中文字库就是这么重，直接挂上去等于每个访客都要拖
- * 十几兆（参考站 daily.yybb.us 就是直接从 jsDelivr 拉的 TTF）。这里只保留
- * 站上实际出现过的字，压成 woff2 之后约 340 KB，既用上了同款字体，又不用把
- * 十几兆塞进仓库、也不用依赖第三方 CDN。
- *
- * **加了新文章、改了文案之后要重跑一次**，否则新出现的字会回落到系统字体。
- * 判断标准很简单：新写的字如果不在旧子集里，页面上那一个字就是另一个字体。
- *
- * 源文件不放进仓库（13 MB，而且它是从 CDN 拿的，没必要存两份）—— 脚本自己下。
- */
-
+// 本地字库只用于构建。主站复用公共字库，额外加载本页用字，动态汉字按需补齐。
 const fs = require("node:fs");
 const path = require("node:path");
-const crypto = require("node:crypto");
+const { createHash } = require("node:crypto");
 const subsetFont = require("subset-font");
 
-// 脚本在 scripts/ 下，仓库根是它的上一级
-const ROOT = path.resolve(__dirname, "..");
-const FONT_DIR = path.join(ROOT, "src", "font");
-const FONT_BASE = "lxgw-wenkai-mono-lite-medium-subset";
-// 写回的是 dev/css/ 那份源文件（style.scss @use 它）；assets/css/ 下没有 _font.scss
-const FONT_CSS = path.join(ROOT, "dev", "css", "_font.scss");
+const family = "LXGW WenKai Mono Lite";
+const extra = "WenKai Extra";
+const hash = (input) => createHash("sha256").update(input).digest("hex").slice(0, 16);
+const printable = Array.from({ length: 95 }, (_, i) => String.fromCodePoint(32 + i)).join("");
+const ideograph = /\p{Unified_Ideograph}/u;
 
-// 上游：AIOVTUE/llqcss 是参考站 daily.yybb.us 用的那一份，family 被它改名成
-// XiaMingXinSong，这里用回本名。SIL OFL 1.1（见 assets/font/LICENSES.md）。
-const SRC_URL =
-  "https://cdn.jsdelivr.net/gh/AIOVTUE/llqcss@main/LXGWWenKaiMonoLite-Medium.ttf";
-
-// 只扫会变成页面文字的东西。assets/font 和 assets/pic 是二进制，node_modules/.git 不用看。
-const EXTS = new Set([".html", ".js", ".scss", ".css", ".md", ".json"]);
-const SKIP_DIRS = new Set(["node_modules", ".git", "font", "pic"]);
-
-function collectChars(dir, out) {
-  for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
-    const p = path.join(dir, entry.name);
-    if (entry.isDirectory()) {
-      if (!SKIP_DIRS.has(entry.name) && !entry.name.startsWith(".")) {
-        collectChars(p, out);
-      }
-      continue;
-    }
-    if (!EXTS.has(path.extname(entry.name))) continue;
-    for (const ch of fs.readFileSync(p, "utf8")) out.add(ch);
+// 同名字体通过精确的码位范围分工，避免切页时重新下载导航和播放器用字。
+function unicodeRange(chars) {
+  const codes = chars.map((ch) => ch.codePointAt(0)).sort((a, b) => a - b);
+  const ranges = [];
+  for (let i = 0; i < codes.length; i++) {
+    const start = codes[i];
+    while (codes[i + 1] === codes[i] + 1) i++;
+    const end = codes[i];
+    ranges.push("U+" + start.toString(16) + (end === start ? "" : "-" + end.toString(16)));
   }
-  return out;
+  return "unicode-range:" + ranges.join(",");
 }
 
-async function main() {
-  const chars = new Set();
-  collectChars(ROOT, chars);
-  // ASCII 可打印区：JS 拼出来的文本（计数、日期、文件名）和搜索框里输入的
-  // 英文数字都靠它。汉字凑不齐可以回落到系统字体，数字缺字形会很难看。
-  for (let i = 0x20; i < 0x7f; i++) chars.add(String.fromCharCode(i));
-  const text = [...chars].join("");
+async function prepareFonts(out) {
+  const { Blob, Face } = await import("harfbuzzjs");
+  const source = fs.readFileSync(path.join(__dirname, "../theme/font/LXGWWenKaiMonoLite-Medium.ttf"));
+  const supported = new Set(new Face(new Blob(source)).collectUnicodes());
+  const dir = path.join(out, "assets/font");
+  const cache = path.join(__dirname, "../node_modules/.cache/wenkai", hash(source));
+  for (const folder of [dir, cache]) fs.mkdirSync(folder, { recursive: true });
 
-  process.stdout.write("下载上游字体 … ");
-  const res = await fetch(SRC_URL);
-  if (!res.ok) throw new Error(`上游返回 ${res.status}`);
-  const src = Buffer.from(await res.arrayBuffer());
-  console.log(`${(src.length / 1048576).toFixed(1)} MB`);
+  async function emit(text) {
+    const key = path.join(cache, hash(text) + ".woff2");
+    if (!fs.existsSync(key)) {
+      fs.writeFileSync(key, await subsetFont(source, text, { targetFormat: "woff2" }));
+    }
+    const bytes = fs.readFileSync(key);
+    const name = "wenkai-" + hash(bytes) + ".woff2";
+    fs.writeFileSync(path.join(dir, name), bytes);
+    return "/assets/font/" + name;
+  }
 
-  console.log(`子集字符 ${chars.size} 个，正在裁 …`);
-  // 只出 woff2 —— 网站只认这一种，truetype 中间产物没必要落盘。
-  const out = await subsetFont(src, text, { targetFormat: "woff2" });
+  function face(name, url, range = "") {
+    return `@font-face{font-family:"${name}";src:url("${url}") format("woff2");font-weight:400 500;font-display:swap;${range}}`;
+  }
 
-  /* **文件名带内容哈希，并且这个哈希要写回 _font.scss。**
-     字体不走 ?v=N 那一套（?v= 只加在 HTML 引的 CSS / JS 上），CSS 里那条 url()
-     是写死的路径 —— 文件名不变的话，加完新文章重新裁一次，Cloudflare 那 4 小时
-     的缓存还会继续发旧文件，新字照样是豆腐块。带哈希之后内容一变 URL 就变，
-     缓存自然绕开；自动回写是免得手抄那串哈希抄错。 */
-  const hash = crypto.createHash("sha256").update(out).digest("hex").slice(0, 8);
-  const name = `${FONT_BASE}.${hash}.woff2`;
+  // unicode-range 交给浏览器按需匹配。分块与文章内容无关，改文章后仍可复用。
+  const han = [...supported].filter((code) => ideograph.test(String.fromCodePoint(code)));
+  let extraCss = "";
+  for (let start = 0; start < han.length; start += 256) {
+    const group = han.slice(start, start + 256);
+    const range = "U+" + group[0].toString(16) + "-" + group.at(-1).toString(16);
+    extraCss += face(extra, await emit(String.fromCodePoint(...group)), "unicode-range:" + range);
+  }
 
-  // 先清掉上一版，别在 assets/font/ 里越堆越多
-  for (const f of fs.readdirSync(FONT_DIR)) {
-    if (f.startsWith(FONT_BASE + ".") && f.endsWith(".woff2")) {
-      fs.unlinkSync(path.join(FONT_DIR, f));
+  function collect(html, scripts) {
+    const body = html.slice(html.indexOf("<body"));
+    const visible = body.replace(/<[^>]*>/g, " ");
+    // 部分旧游戏脚本用 \\uXXXX 编码中文，统计用字前还原。
+    const dynamic = scripts.replace(/\\u([0-9a-f]{4})/gi, (_, hex) => String.fromCharCode(parseInt(hex, 16)));
+    const other = (body + dynamic).match(/[^\x00-\x7f\s]/gu) || [];
+    const characters = [...new Set([...printable, ...visible, ...other])].sort();
+    const missing = characters.filter((ch) => ideograph.test(ch) && !supported.has(ch.codePointAt(0)));
+    if (missing.length) console.warn("霞鹜文楷轻便版缺少这些汉字，将使用系统字体", missing.join(""));
+    return characters.filter((ch) => supported.has(ch.codePointAt(0)));
+  }
+
+  async function fontTags(chars, kind) {
+    // 即使本页没有独有字，也保留切换下一页时用于替换的节点。
+    if (!chars.length) return '<style data-page-font></style>';
+    const url = await emit(chars.join(""));
+    const link = `<link rel="preload" href="${url}" as="font" type="font/woff2" crossorigin />`;
+    const style = `<style data-${kind}-font>${face(family, url, unicodeRange(chars))}</style>`;
+    return link + "\n    " + style;
+  }
+
+  let common;
+  async function prepareCommon(html, scripts = "") {
+    // 仅从公共布局和界面脚本收字，写新文章不会改变公共包的地址。
+    // 首屏动态文字和 HTML 实体不会以普通字符出现在静态模板中。
+    const chars = collect(html, "音乐·←→…▾");
+    common = { chars: new Set(chars), tags: await fontTags(chars, "common") };
+    // 播放器面板、复制提示等文字只有显示时才加载，首页不为隐藏功能付费。
+    const ui = collect("", scripts).filter(ch => !common.chars.has(ch));
+    if (ui.length) {
+      const url = await emit(ui.join(""));
+      common.tags += '<style data-ui-font>' + face("WenKai UI", url, unicodeRange(ui)) + '</style>';
     }
   }
-  fs.writeFileSync(path.join(FONT_DIR, name), out);
 
-  const css = fs.readFileSync(FONT_CSS, "utf8");
-  const next = css.replace(
-    new RegExp(`${FONT_BASE}\\.[0-9a-f]{8}\\.woff2`),
-    name
-  );
-  if (next === css) {
-    console.error(`× ${path.relative(ROOT, FONT_CSS)} 里没找到 ${FONT_BASE}.<hash>.woff2`);
-    process.exit(1);
+  async function withFont(html, scripts = "") {
+    // 独立小应用不参与站内切页，仍使用单个子集。
+    const shared = common && html.includes('id="view"');
+    const controls = html.includes('id="view" data-route="post"') ? "复制代码保存到本机保存后可离线阅读" : "";
+    const chars = collect(html, scripts + controls).filter((ch) => !shared || !common.chars.has(ch));
+    const tags = await fontTags(chars, "page");
+    return html.replace("</head>", (shared ? common.tags + "\n    " : "") + tags + "\n  </head>");
   }
-  fs.writeFileSync(FONT_CSS, next);
 
-  console.log(
-    `→ assets/font/${name}  ${(out.length / 1024).toFixed(0)} KB` +
-      `（比原字体小 ${(100 - (out.length / src.length) * 100).toFixed(1)}%）`
-  );
-  console.log(`  已把新文件名写回 assets/css/_font.scss`);
-  console.log("接着跑 npm run build:css && npm run bump。");
+  // 仅用于站名。重命名派生子集，保留原作者、授权、字形和排版信息。
+  async function brand(name) {
+    const file = path.join(__dirname, "../theme/font/dancing-script-700.woff2");
+    const bytes = await subsetFont(fs.readFileSync(file), name, {
+      targetFormat: "sfnt", preserveNameIds: [0, 13, 14],
+    });
+    const face = new Face(new Blob(bytes));
+    const utf16 = (s) => Buffer.from(s, "utf16le").swap16();
+    for (const id of [4, 3, 6, 1]) {
+      const old = face.getName(id, "en");
+      const next = old.replace("Dancing Script", "StayInTop Logo").replace("DancingScript", "StayInTopLogo");
+      // 同长度写回现有 name 记录，避免改变其他表的偏移量。WOFF2 会重算校验和。
+      const offset = bytes.indexOf(utf16(old));
+      if (offset !== -1 && old.length === next.length) utf16(next).copy(bytes, offset);
+    }
+    const result = await require("fontverter").convert(bytes, "woff2");
+    const filename = "brand-" + hash(result) + ".woff2";
+    fs.writeFileSync(path.join(dir, filename), result);
+    return "/assets/font/" + filename;
+  }
+
+  const appCss = `body,button,input,select,textarea,code,pre{font-family:"${family}","${extra}",system-ui,sans-serif}`;
+  return { brand, prepareCommon, withFont, extraCss, appCss };
 }
 
-main().catch((e) => {
-  console.error("失败：", e.message);
-  process.exit(1);
-});
+module.exports = { prepareFonts };

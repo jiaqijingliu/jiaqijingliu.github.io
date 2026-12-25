@@ -1,0 +1,80 @@
+---
+import type { Model } from "../model";
+interface Props { model: Model }
+const { site } = Astro.props.model;
+---
+<section class="cards-section" id="site">
+  <h1>关于本站</h1>
+  <div class="under-line"></div>
+
+  <div class="about-card">
+    <p class="about-lead">我把学习笔记、自己做的小工具，还有几款小游戏，放在了这里。</p>
+
+    <p>
+      最早搭个人网站，纯粹是因为好奇。折腾过几次 Hexo，总有些地方想按自己的习惯改。
+      后来索性动手写了最初的布局，再和 AI 一起慢慢打磨。
+    </p>
+    <p>
+      现在写笔记只要打开一个 Markdown 文件。碰到有意思的问题，我就记下来。
+      有时是 JavaScript 里的一个坑，有时是走路时鞋底为什么会响。
+    </p>
+    <p>
+      写累了，可以点开播放器听首歌，或者去<a href="/game/">娱乐页</a>玩一局。
+    </p>
+
+    <p class="about-license">
+      本站所有内容版权归作者所有，保留所有权利（All rights
+      reserved）。未经许可，不得以任何形式转载、摘编或用于商业用途；引用请注明出处并附上原文链接。完整条款见
+      <a href="/copyright.html">版权声明</a>。
+    </p>
+  </div>
+</section>
+
+<section class="cards-section" id="me">
+  <h2>关于本人</h2>
+  <div class="under-line"></div>
+
+  <div class="about-card">
+
+    <div class="about-voice">
+      <p>热爱互联网、热爱学习新技术、热爱玩单机游戏。</p>
+      <p>讨厌做无意义的事。向往自由，开放。</p>
+    </div>
+
+    <dl class="about-facts">
+      <dt>工具</dt>
+      <dd>
+        <span class="about-tags">
+          <span class="tag">VS Code</span>
+          <span class="tag">Git</span>
+          <span class="tag">Scoop</span>
+          <span class="tag">SourceTree</span>
+        </span>
+      </dd>
+
+      <dt>编程语言</dt>
+      <dd>
+        <span class="about-tags">
+          <span class="tag">C</span>
+          <span class="tag">HTML</span>
+          <span class="tag">CSS</span>
+          <span class="tag">SCSS</span>
+          <span class="tag">JavaScript</span>
+        </span>
+
+        <span class="about-note">当然，现在基本都是 Vibe Coding 了。</span>
+      </dd>
+
+      <dt>联系我</dt>
+      <dd>
+        <a
+          class="about-link"
+          href={site.github}
+          target="_blank"
+          rel="noopener"
+          >{new URL(site.github).host + new URL(site.github).pathname}</a
+        >
+      </dd>
+    </dl>
+  </div>
+</section>

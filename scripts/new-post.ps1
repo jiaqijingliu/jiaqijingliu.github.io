@@ -9,7 +9,7 @@
 
 $ErrorActionPreference = 'Stop'
 $repo = Split-Path -Parent $PSScriptRoot
-Set-Location $repo
+$posts = Join-Path $repo 'posts'
 
 $today = Get-Date -Format 'yyyy-MM-dd'
 
@@ -58,7 +58,7 @@ $name = SafeFileName ($FileName.Trim() -replace '\.md$', '')
 if (-not $name) { $name = $defaultName }
 
 # 现有文章（跳过 _模板.md 和 . 开头的临时文件）
-$mdFiles = Get-ChildItem -Path 'posts' -Recurse -Filter *.md -File |
+$mdFiles = Get-ChildItem -LiteralPath $posts -Recurse -Filter *.md -File |
   Where-Object { $_.Name -notlike '_*' -and $_.Name -notlike '.*' }
 
 # 文件名重复时自动加 -2、-3，不覆盖已有文件
@@ -70,7 +70,7 @@ while ($knownNames.ContainsKey($name)) { $name = "$baseName-$i"; $i++ }
 
 # slug 是全站唯一的，会出现在 blog/<slug>.html 和 #/post/<slug> 里。
 # 手写 slug 的文章按手写的算，没写的按文件名算。
-$knownSlugs = @{}
+$knownSlugs = @{ index = $true }
 foreach ($f in $mdFiles) { $knownSlugs[$f.BaseName] = $true }
 foreach ($f in $mdFiles) {
   $m = Select-String -Path $f.FullName -Pattern '^slug:\s*"?([A-Za-z0-9-]+)' -List
@@ -133,5 +133,5 @@ $utf8NoBom = New-Object System.Text.UTF8Encoding $false
 
 Write-Host ''
 Write-Host "已创建：$rel" -ForegroundColor Green
-Write-Host "站内地址：blog/$slug.html"
-Write-Host '写完正文后，双击 posts\一键构建.cmd 重新生成页面。'
+Write-Host "站内地址：/blog/$slug.html"
+Write-Host '写完正文后，双击 posts\一键构建.cmd 更新 dist 里的页面和中文字库。'

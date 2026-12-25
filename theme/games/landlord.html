@@ -1,0 +1,106 @@
+<section id="game-landlord" class="arcade-page" aria-labelledby="dd-title">
+  <header class="dd-header">
+    <h1 id="dd-title">斗地主</h1>
+    <button type="button" data-action="sound" aria-label="桌面音效" aria-pressed="true" title="桌面音效">
+      <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M3 9h4l5-5v16l-5-5H3Z"/>
+        <path class="dd-on" d="M16 8q3 4 0 8m3-11q6 7 0 14"/>
+        <path class="dd-off" d="M16 9l6 6m0-6-6 6"/>
+      </svg><span>音效</span>
+    </button>
+    <button type="button" data-action="voice" aria-label="语音报牌" aria-pressed="true" title="语音报牌">
+      <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M12 3c5.7 0 10 3.6 10 8s-4.3 8-10 8l-2.5-.2L4 22l1.1-5A7.4 7.4 0 0 1 2 11c0-4.4 4.3-8 10-8Z"/>
+        <path class="dd-on" d="M8 10v2m4-5v8m4-6v4"/><path class="dd-off" d="m4 2 16 19"/>
+      </svg><span>报牌</span>
+    </button>
+    <button type="button" data-action="counter" aria-label="记牌器" aria-pressed="true" title="记牌器">
+      <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="3" y="4" width="18" height="16" rx="2.5"/>
+        <path class="dd-on" d="M7 9h10M7 13h6M7 17h4"/>
+        <path class="dd-off" d="m4 2 16 20"/>
+      </svg><span>记牌</span>
+    </button>
+    <button type="button" data-action="rules" aria-haspopup="dialog">玩法</button>
+    <button type="button" data-action="restart" aria-label="重新发牌" title="重新发牌">
+      <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M4 4v6h6M4 10a8.5 8.5 0 1 1 .7 6"/>
+      </svg><span>重新发牌</span>
+    </button>
+    <button type="button" data-action="fullscreen" aria-label="全屏" title="全屏">
+      <svg viewBox="0 0 24 24" class="nav-icon" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M3 9V3h6m6 0h6v6M3 15v6h6m6 0h6v-6"/>
+      </svg>
+      <span>全屏</span>
+    </button>
+  </header>
+  <div class="dd-table">
+    <div class="dd-players">
+      <div class="dd-seat" data-seat="2">
+        <svg aria-hidden="true" viewBox="0 0 64 64">
+          <circle cx="32" cy="32" r="32" fill="#99d3cb"/>
+          <path d="M11 19Q9 4 24 16C29 14 35 14 40 16Q55 4 53 19L55 32Q59 53 32 54 5 53 9 32Z" fill="#fcf1db"/>
+          <path d="M12 25 13 13 23 19 21 29M43 29 41 19 51 13 52 25M29 15 32 23 35 15Z" fill="#e3a55f"/>
+          <g fill="#423438"><ellipse cx="22" cy="33" rx="2" ry="3"/><ellipse cx="42" cy="33" rx="2" ry="3"/></g>
+          <path d="M27 40q2 3 5-1 3 4 5 1M30 37h4l-2 2Z" stroke="#423438" stroke-width="2" fill="none" stroke-linecap="round"/>
+          <path d="M14 40h5m26 0h5" stroke="#f5a78b" stroke-width="3" stroke-linecap="round"/>
+        </svg>
+        <div><strong>阿岚</strong><span data-role></span><span data-count></span><span data-action-label></span></div>
+      </div>
+      <div class="dd-pot">
+        <div data-reserve aria-label="底牌" class="dd-stack"></div>
+        <div>底分 <b data-base>–</b><span>倍数 <b data-multiplier>1</b></span></div>
+      </div>
+      <div class="dd-seat" data-seat="1">
+        <svg aria-hidden="true" viewBox="0 0 64 64">
+          <circle cx="32" cy="32" r="32" fill="#fed695"/>
+          <path d="M9 33 12 9 27 20H37L52 9 55 33Q56 46 32 55 8 46 9 33" fill="#bf5433"/>
+          <path d="M11 32Q12 27 14 15L21 25Q32 19 43 25L50 15 53 32 32 51Z" fill="#ec8343"/>
+          <path d="M9 33Q26 33 32 44 38 33 55 33 56 46 32 55 8 46 9 33" fill="#fff4dc"/>
+          <path d="M18 31q4-5 8 0M38 31q4-5 8 0M29 42h6l-3 3Z" stroke="#4f3027" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+        </svg>
+        <div><strong>小舟</strong><span data-role></span><span data-count></span><span data-action-label></span></div>
+      </div>
+    </div>
+    <div class="dd-center">
+      <svg class="dd-crown" aria-hidden="true" viewBox="0 0 64 42" fill="#ffdc89">
+        <path d="M11 29 5 9l16 9L32 4l11 14 16-9-6 20Zm1 4h40v5H12Z"/>
+        <path d="m32 15 4 5-4 5-4-5Z" fill="#34786b"/>
+      </svg>
+      <div class="dd-caption" data-caption></div>
+      <div class="dd-stack" data-trick></div>
+      <div class="dd-status" role="status" aria-atomic="true"></div>
+    </div>
+    <div class="dd-controls">
+      <div data-bids>
+        <button type="button" data-bid="0">不叫</button>
+        <button type="button" data-bid="1">1 分</button>
+        <button type="button" data-bid="2">2 分</button>
+        <button type="button" data-bid="3" class="dd-main">3 分</button>
+      </div>
+      <div data-plays hidden>
+        <button type="button" data-action="pass">不出</button>
+        <button type="button" data-action="hint">提示</button>
+        <button type="button" data-action="clear">重选</button>
+        <button type="button" data-action="play" class="dd-main">出牌</button>
+      </div>
+      <button type="button" data-action="again" class="dd-main" hidden>再来一局</button>
+    </div>
+    <div class="dd-self">
+      <div class="dd-self-meta"><strong data-me>我的手牌</strong><span data-size></span><span data-self-call></span></div>
+      <div class="dd-counter" data-counter role="region" aria-label="剩余牌记牌器"></div>
+      <span data-selection></span>
+    </div>
+    <div class="dd-stack" data-hand role="group" aria-label="我的手牌"></div>
+  </div>
+  <p class="dd-tip">点击或划过手牌选牌，再点一次取消。连续点「提示」可切换出牌方案，上方「记牌」可开关外部剩余牌统计。</p>
+  <dialog aria-labelledby="dd-guide">
+    <h2 id="dd-guide">斗地主玩法</h2>
+    <p>你和两位电脑牌友各拿 17 张牌。你先叫分，后手只能加分或不叫。叫 3 分立即成为地主，否则最高分者当地主。无人叫分则重新发牌。</p>
+    <p>地主拿走三张底牌并先出。轮到你时，出同牌型、同张数且更大的牌，也可以不出。另两家都不出，出牌者可以重新领出任意牌型。地主先出完就赢，任一农民先出完则两名农民一起赢。</p>
+    <p>从小到大依次为 3 至 A、2、小王、大王。可出单张、对子、三张、三带一或一对、顺子（至少五张）、连对（至少三对）、飞机（连续三张，可按组带单或带对）、四带二或四带两对。顺子、连对和飞机的主体最高到 A。</p>
+    <p>四张同点数是炸弹，能压住普通牌和更小的炸弹。双王组成火箭，最大。炸弹、火箭、春天或反春都翻倍。农民得失分为底分乘倍数，地主为两倍。</p>
+    <p>记牌器统计除去你手牌与桌面已出牌后，外部剩余的各点数张数；点数为 4 或双王仍在外部时会高亮提示。桌面端支持按 H 提示、P 出牌、Backspace 不出。</p>
+    <form method="dialog"><button>继续游戏</button></form>
+  </dialog>
+</section>

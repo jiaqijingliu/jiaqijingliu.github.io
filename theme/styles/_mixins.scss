@@ -1,0 +1,12 @@
+@mixin box-shadow--mixin($hoffset:0, $voffset:0.1rem, $blur:0.5rem, $spread:0) {
+  box-shadow: $hoffset $voffset $blur $spread var(--shadow);
+}
+
+@mixin mobile($max-width: 700px) {
+  @media (max-width: $max-width),
+    (pointer: coarse) and (orientation: landscape) and (max-width: 999px) and
+    (max-height: 700px)
+  {
+    @content;
+  }
+}

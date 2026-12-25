@@ -1,0 +1,13 @@
+---
+import type { Post } from "../model";
+interface Props { post: Post; lead?: boolean }
+const { post, lead } = Astro.props;
+---
+<article class:list={["note-card", {"note-card--lead": lead}]} data-date={post.date}>
+  <div class="note-card__top">
+    <span class="note-card__date"><time datetime={post.date}>{post.date}</time> · 约 {post.readTime} 分钟</span>
+    <div class="blog-tags">{post.tags.map(tag => <span class="tag">{tag}</span>)}</div>
+  </div>
+  <h3 class="note-card__title"><a href={post.path}>{post.title}</a></h3>
+  <p class="note-card__summary">{post.summary}</p>
+</article>

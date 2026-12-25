@@ -1,0 +1,29 @@
+---
+import type { Model } from "../model";
+import GameArt from "./GameArt.astro";
+interface Props { model: Model }
+const { games } = Astro.props.model;
+---
+<section class="cards-section" id="game">
+  <h1>游戏厅</h1>
+  <div class="under-line"></div>
+  <div class="game-grid">
+    {games.map(({ id, title, mode, description }) => (
+      <a class="game-card" data-id={id} href={"/game/" + id + "/"}>
+        <GameArt {id} />
+        <div class="game-card__body">
+          <div class="game-card__heading">
+            <h2>{title}</h2>
+            <span>{mode}</span>
+          </div>
+          <p>{description}</p>
+          <span class="game-card__go">开始游戏
+            <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M3 12h17m-7-7 7 7-7 7" />
+            </svg>
+          </span>
+        </div>
+      </a>
+    ))}
+  </div>
+</section>

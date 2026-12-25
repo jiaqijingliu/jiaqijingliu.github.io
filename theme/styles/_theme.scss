@@ -1,0 +1,331 @@
+@use "config.scss" as c;
+
+.theme-toggle {
+  position: fixed;
+  z-index: 120;
+  width: 3rem;
+  height: 3rem;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  // 默认、拖动和自定义停靠共用底色，主题色只用于面板内的选中提示。
+  border: 1px solid var(--border);
+  background: var(--control-glass);
+  color: var(--fg);
+  backdrop-filter: blur(12px);
+  font-size: 1.3rem;
+  line-height: 1;
+  cursor: pointer;
+  touch-action: none;
+  box-shadow: var(--card-shadow);
+  transition: transform 0.25s ease;
+  &:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+}
+
+.theme-toggle .nav-icon {
+  font-size: 1.4em;
+
+  pointer-events: none;
+}
+
+html[data-dock="right"] .theme-toggle {
+  right: var(--dock-gap);
+  left: auto;
+  top: var(--dock-y);
+  transform: translateX(var(--dock-hide));
+}
+html[data-dock="left"] .theme-toggle {
+  left: var(--dock-gap);
+  right: auto;
+  top: var(--dock-y);
+  transform: translateX(calc(-1 * var(--dock-hide)));
+}
+
+html[data-dock] .theme-toggle:is(.is-open, :focus-visible) {
+  transform: translateX(0);
+}
+
+@media (hover: hover) {
+  html[data-dock] .theme-toggle:hover {
+    transform: translateX(0);
+  }
+}
+
+html[data-dock] .theme-toggle.is-dragging {
+  left: auto;
+  right: auto;
+  top: auto;
+  bottom: auto;
+  transform: none;
+  transition: none;
+  cursor: grabbing;
+}
+
+.theme-panel {
+  position: fixed;
+  z-index: 120;
+  width: 19.5rem;
+  box-sizing: border-box;
+  max-height: calc(100vh - 3rem);
+  max-height: calc(100dvh - 3rem);
+  overflow-y: auto;
+  background: var(--panel);
+  color: var(--fg);
+  border: 1px solid var(--border);
+  border-radius: 0.8rem;
+  padding: 1rem;
+  box-shadow: 0 0.4rem 1.2rem var(--shadow);
+
+  &[hidden], &__row[hidden], &__label[hidden] {
+    display: none;
+  }
+
+  &__row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.8rem;
+    margin-bottom: 0.9rem;
+    &:last-of-type {
+      margin-bottom: 0;
+    }
+    &--col {
+      flex-direction: column;
+      align-items: stretch;
+      gap: 0.5rem;
+    }
+  }
+
+  &__label {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.5rem;
+    font-size: 0.9rem;
+    color: var(--muted);
+  }
+
+  &__value {
+    color: var(--primary);
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+  }
+
+  &__dark-btn {
+
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0.35rem 0.8rem;
+    border: 1px solid var(--border);
+    border-radius: 0.5rem;
+    background: var(--surface);
+    color: var(--fg);
+    cursor: pointer;
+    transition: border-color 0.15s ease, color 0.15s ease;
+    &:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    &[disabled] {
+      opacity: 0.45;
+      cursor: not-allowed;
+      &:hover {
+        border-color: var(--border);
+        color: var(--fg);
+      }
+    }
+  }
+
+  &__reset {
+    width: 100%;
+    margin-top: 1rem;
+    padding: 0.5rem;
+    border: 1px solid var(--border);
+    border-radius: 0.5rem;
+    background: transparent;
+    color: var(--muted);
+    font-size: 0.82rem;
+    cursor: pointer;
+    transition: color 0.15s ease, border-color 0.15s ease;
+    &:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+  }
+}
+
+#dark-toggle .nav-icon--sun {
+  display: none;
+}
+html[data-theme="dark"] #dark-toggle .nav-icon--sun {
+  display: block;
+}
+html[data-theme="dark"] #dark-toggle .nav-icon--moon {
+  display: none;
+}
+
+html[data-dock="right"] .theme-panel {
+  right: 4rem;
+}
+html[data-dock="left"] .theme-panel {
+  left: 4rem;
+}
+
+.theme-opts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+
+  .theme-opt {
+    padding: 0.3rem 0.7rem;
+    border: 1px solid var(--border);
+    border-radius: 0.45rem;
+    background: var(--surface);
+    color: var(--fg);
+    font-size: 0.82rem;
+    cursor: pointer;
+    transition: color 0.15s ease, border-color 0.15s ease,
+      background-color 0.15s ease;
+    &:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+    &.is-on {
+      border-color: var(--primary);
+      background: var(--nav-active);
+      color: var(--primary);
+      font-weight: 600;
+    }
+  }
+}
+
+.theme-swatches {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  .swatch {
+    width: 1.6rem;
+    height: 1.6rem;
+    border-radius: 50%;
+    border: 2px solid var(--border);
+    cursor: pointer;
+    padding: 0;
+    transition: transform 0.12s ease;
+    &:hover {
+      transform: scale(1.15);
+    }
+
+    &--custom {
+      border-style: dashed;
+      border-color: var(--muted);
+    }
+
+    &.is-on {
+      border-color: var(--bg);
+      box-shadow: 0 0 0 2px var(--primary);
+    }
+  }
+}
+
+#theme-color-picker {
+  width: 100%;
+  height: 2rem;
+  border: 1px solid var(--border);
+  border-radius: 0.4rem;
+  padding: 0.1rem;
+  background: var(--surface);
+  cursor: pointer;
+}
+
+#font-size-range {
+  width: 100%;
+  margin: 0;
+  accent-color: var(--primary);
+  cursor: pointer;
+}
+
+@media (hover: none) {
+  :root {
+    --dock-hide: 2rem;
+  }
+}
+
+@include c.mobile {
+
+  html[data-dock="right"] .theme-panel {
+    left: var(--dock-gap);
+    right: calc(3rem + 2 * var(--dock-gap));
+    width: auto;
+    max-height: calc(100dvh - 1.2rem);
+  }
+  html[data-dock="left"] .theme-panel {
+    left: calc(3rem + 2 * var(--dock-gap));
+    right: var(--dock-gap);
+    width: auto;
+    max-height: calc(100dvh - 1.2rem);
+  }
+}
+
+html[data-dock="right"]:not([data-dock-custom]) body:not(.at-cover) .theme-toggle:not(.is-dragging) {
+  top: auto;
+  bottom: var(--quick-inset);
+  right: var(--quick-inset);
+  transform: none;
+  width: var(--quick-size);
+  height: var(--quick-size);
+  .nav-icon { font-size: 1.55rem; }
+  @include c.mobile(56rem) {
+    right: 3.9rem;
+    top: calc(2rem - var(--quick-size) / 2);
+    bottom: auto;
+    border: none;
+    box-shadow: none;
+    background: transparent;
+    backdrop-filter: none;
+    .nav-icon { font-size: min(1.55rem, 25px); }
+  }
+}
+
+@include c.mobile(56rem) {
+  html[data-dock="right"]:not([data-dock-custom]) body:not(.at-cover) .theme-panel {
+    left: auto;
+    right: var(--dock-gap);
+    max-height: calc(100dvh - 5rem);
+    width: min(21rem, 100vw - 2 * var(--dock-gap));
+  }
+}
+
+.at-cover {
+  --cover-control: max(44px, 2.85rem);
+  --cover-inset: clamp(1.25rem, 3.5vw, 4rem);
+  --cover-bottom: max(1.8rem, env(safe-area-inset-bottom));
+  @include c.mobile { --cover-bottom: max(1.1rem, env(safe-area-inset-bottom)); }
+}
+// 封面按钮的外观与停靠位置无关，拖动中和恢复上次位置时也保持一致。
+.at-cover .theme-toggle {
+  width: var(--cover-control);
+  height: var(--cover-control);
+  color: #fff;
+  background: rgba(20, 46, 79, .44);
+  border: 1px solid rgba(255, 255, 255, .46);
+  box-shadow: 0 3px 18px rgba(12, 35, 67, .12);
+}
+html[data-dock="right"]:not([data-dock-custom]) .at-cover {
+  .theme-toggle:not(.is-dragging) {
+    top: auto;
+    bottom: var(--cover-bottom);
+    right: var(--cover-inset);
+    transform: none;
+    transition: none;
+  }
+  .theme-panel {
+    right: calc(var(--cover-inset) + var(--cover-control) + var(--dock-gap));
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .theme-toggle { transition: none; }
+}

@@ -1,0 +1,101 @@
+@use "config.scss" as c;
+
+main .blog-filter {
+  gap: .6rem;
+
+  &__select {
+    box-sizing: border-box;
+    max-width: 11rem;
+    min-width: 0;
+    min-height: 2.6rem;
+    padding: .45rem .6rem;
+    font: inherit;
+    font-size: .85rem;
+    color: var(--fg);
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: .5rem;
+    cursor: pointer;
+
+    &:hover { border-color: var(--primary); }
+    &:focus-visible { outline: 2px solid var(--primary); outline-offset: 3px; }
+  }
+
+  .blog-date {
+    flex-basis: 100%;
+    justify-content: center;
+    &[hidden] { display: none; }
+  }
+}
+
+main .blog-row {
+  .blog-row__summary[hidden] { display: none; }
+  mark {
+    border-radius: .2em;
+    color: var(--fg);
+    background: color-mix(in srgb, var(--primary) 24%, var(--surface));
+  }
+  // 分类和标签的点击区域放在文章标题铺满整行的链接上层。
+  .tag, .blog-cat {
+    position: relative;
+    text-decoration: none;
+    &:hover { text-decoration: underline; }
+  }
+}
+
+main .post__meta .blog-cat {
+  text-decoration: none;
+  &:hover { text-decoration: underline; }
+}
+
+main .article-nav {
+  margin-top: 2.5rem;
+  border-top: 1px solid var(--border);
+
+  a {
+    color: var(--fg);
+    text-decoration: none;
+    line-height: 1.65;
+    &:hover { color: var(--primary); text-decoration: underline; }
+  }
+
+  span, time {
+    color: var(--muted);
+    font-size: .85rem;
+  }
+
+  &__adjacent {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.8rem;
+    padding: 1.2rem 0;
+    span { display: block; margin-bottom: .3rem; }
+    [rel="next"] { grid-column: 2; text-align: right; }
+  }
+
+  &__more {
+    border-top: 1px solid var(--border);
+    padding-top: 1.2rem;
+    h2 { font-size: 1.1rem; margin: 0 0 .7rem; }
+    ul { list-style: none; margin: 0; padding: 0; }
+    li { display: flex; align-items: baseline; justify-content: space-between; gap: .8rem; padding: .25rem 0; }
+    time { flex-shrink: 0; }
+  }
+}
+
+@include c.mobile {
+  main .blog-filter {
+    &__select { flex: 1 1 6rem; max-width: none; }
+    &__reset { flex-basis: 100%; min-height: 2rem; }
+    .blog-date { flex-wrap: wrap; }
+    .blog-date__input { flex: 1 1 6rem; }
+  }
+  main .article-nav {
+    &__adjacent {
+      grid-template-columns: 1fr;
+      gap: 1rem;
+      [rel="next"] { grid-column: 1; }
+    }
+    &__more time { display: none; }
+  }
+}

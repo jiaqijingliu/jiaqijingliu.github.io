@@ -1,0 +1,169 @@
+---
+interface Props { id: string }
+const { id } = Astro.props;
+const mine = id === "minesweeper", cards = id === "landlord", friends = id === "friends", hearts = id === "hearts";
+const grid = Array.from({ length: 9 }, (_, i) => i);
+const palette: Record<string, [string, string]> = {
+  minesweeper: ["#27776b", "#0c3434"],
+  landlord: ["#6564a5", "#29264f"],
+  friends: ["#2c6ca6", "#13284a"],
+  hearts: ["#9d3557", "#421428"],
+  gomoku: ["#ab6941", "#482736"],
+};
+const colors = palette[id] || palette.gomoku;
+---
+<svg class="game-art" viewBox="0 0 360 206" aria-hidden="true" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <radialGradient id={id + "-sky"} cx=".44" cy=".25" r=".83">
+      <stop stop-color={colors[0]} /><stop offset="1" stop-color={colors[1]} />
+    </radialGradient>
+    <pattern id={id + "-dots"} width="14" height="14" patternUnits="userSpaceOnUse">
+      <circle cx="1" cy="1" r=".85" fill="#fff" opacity=".17" />
+    </pattern>
+  </defs>
+  <rect width="360" height="206" fill={"url(#" + id + "-sky)"} />
+  <rect width="360" height="206" fill={"url(#" + id + "-dots)"} />
+  <g fill="none" stroke="#fff" opacity=".11">
+    <circle cx="180" cy="103" r="117"/><circle cx="180" cy="103" r="129"/>
+  </g>
+  <g fill="#fff5c7">
+    <path d="M55 38q1 10 10 11-9 1-10 11-1-10-10-11 9-1 10-11M299 125q1 10 10 11-9 1-10 11-1-10-10-11 9-1 10-11"/>
+    <circle cx="313" cy="54" r="2"/><circle cx="40" cy="159" r="2"/><circle cx="69" cy="165" r="1"/>
+  </g>
+  {mine && <>
+    <defs>
+      <linearGradient id="arc-tile" x2="0" y2="1">
+        <stop stop-color="#b6ffe1"/><stop offset="1" stop-color="#5cd7ae"/>
+      </linearGradient>
+      <radialGradient id="arc-bomb" cx=".28" cy=".2" r=".78">
+        <stop stop-color="#9bb0bd"/><stop offset=".5" stop-color="#38455a"/><stop offset="1" stop-color="#111825"/>
+      </radialGradient>
+    </defs>
+    <g transform="translate(177 121) scale(1 .58) rotate(-34)">
+      <rect x="-87" y="-72" width="177" height="177" rx="17" fill="#021621" opacity=".38"/>
+      {grid.map(i => (
+        <g transform={"translate(" + ((i%3-1)*56) + " " + ((Math.floor(i/3)-1)*56) + ")"}>
+          <rect x="-31" y="-16" width="52" height="52" rx="9" fill="#125954"/>
+          <rect x="-26" y="-26" width="52" height="52" rx="9" fill={[0,3,6].includes(i) ? "#247266" : "url(#arc-tile)"} stroke="#b6ffe1" stroke-opacity=".52" stroke-width="1.7" />
+          {i === 3 && <path d="M-7-6 1-12V12m-9 0H10" stroke="#bcfbfc" stroke-width="6" fill="none" stroke-linejoin="round"/>}
+          {i === 6 && <path d="M-9-6C-9-17 10-17 8-6Q7-1-9 12H10" stroke="#ffe39c" stroke-width="6" fill="none" stroke-linejoin="round"/>}
+        </g>
+      ))}
+    </g>
+    <g transform="translate(141 80)">
+      <ellipse cy="21" rx="30" ry="8" fill="#143137" opacity=".4"/>
+      <path d="M0-37V37M-37 0H37M-26-26 26 26M-26 26 26-26" stroke="#1d2835" stroke-width="9" stroke-linecap="round"/>
+      <circle r="29" fill="url(#arc-bomb)"/>
+      <path d="M-19-9Q-16-17-7-20" fill="none" stroke="#eefaff" stroke-width="5" stroke-linecap="round"/>
+    </g>
+    <ellipse cx="224" cy="103" rx="15" ry="5" fill="#186b62"/>
+    <path d="M224 102V34" stroke="#f8f1d8" stroke-width="5" stroke-linecap="round"/>
+    <path d="M226 37q14-7 23-1t23 0l-6 16 6 15q-14 5-24-1t-22 0" fill="#ff625c"/>
+    <path d="M226 37q14-7 23-1t23 0l-3 8q-10 5-21-1t-22 0" fill="#ff9381"/>
+    <circle cx="224" cy="32" r="5" fill="#ffdc73"/>
+  </>}
+  {cards && <g class="arc-fan">
+    <defs>
+      <linearGradient id="arc-paper" x2=".7" y2="1">
+        <stop stop-color="white"/><stop offset="1" stop-color="#ffedd6"/>
+      </linearGradient>
+    </defs>
+    {[
+      [-24, "Q", "#302948", "M-4-4a10 10 0 1 1 8 0A10 10 0 1 1 3 9L7 20H-7L-3 9A10 10 0 1 1-4-4"],
+      [4, "K", "#d94357", "M0-9C-16-34-40-6 0 21 40-6 16-34 0-9"],
+      [32, "A", "#282540", "M0-22C-6-13-22-5-20 5Q-17 19-3 10L-7 21H7L3 10Q17 19 20 5C22-5 6-13 0-22"],
+    ].map(([angle, rank, ink, suit]) => (
+      <g transform={"rotate(" + angle + " 166 191)"} fill={String(ink)}>
+        <rect x="124" y="41" width="92" height="135" rx="10" fill="#130f31" opacity=".38" />
+        <rect x="120" y="34" width="92" height="135" rx="10" fill="url(#arc-paper)" stroke="#e1daea"/>
+        <text x="127" y="58" font-size="23" font-weight="bold" font-family="Georgia,serif">{rank}</text>
+        <path d={String(suit)} transform="translate(136 71) scale(.37)"/>
+        <path d={String(suit)} transform="translate(166 102) scale(1.25)"/>
+        <path d={String(suit)} transform="translate(196 151) rotate(180) scale(.37)"/>
+      </g>
+    ))}
+    <g transform="translate(254 60) rotate(19)">
+      <path d="M-19 9-26-14-9-5 0-23 9-5 26-14 19 9Z" fill="#ffdc7f"/>
+      <path d="M-18 15H18" stroke="#f6ad4e" stroke-width="6" stroke-linecap="round"/>
+      <path d="M0-6 4 0 0 6-4 0Z" fill="#dd694a"/>
+    </g>
+  </g>}
+  {friends && <g class="arc-fan">
+    <defs>
+      <linearGradient id="arc-fp-paper" x2=".7" y2="1">
+        <stop stop-color="#ffffff"/><stop offset="1" stop-color="#eaf4ff"/>
+      </linearGradient>
+    </defs>
+    <g transform="translate(180 108) rotate(3)">
+      <rect x="-42" y="-65" width="84" height="124" rx="10" fill="#091a33" opacity=".45"/>
+      <rect x="-42" y="-69" width="84" height="124" rx="10" fill="#1b3f73" stroke="#9ec9ff" stroke-width="1.5"/>
+      <path d="M0-48 26-7 0 34-26-7Z" fill="#2c60a3" stroke="#ffdf94" stroke-width="1.3"/>
+      <circle cx="0" cy="-7" r="14" fill="#14325c" stroke="#ffdf94" stroke-width="1.4"/>
+      <text x="0" y="-1" text-anchor="middle" font-size="18" font-weight="bold" fill="#ffe194" font-family="Georgia,serif">?</text>
+    </g>
+    {[
+      [-23, -44, 6],
+      [23, 44, 6],
+    ].map(([angle, dx, dy]) => (
+      <g transform={`translate(${180 + dx} ${116 + dy}) rotate(${angle})`}>
+        <rect x="-41" y="-62" width="84" height="124" rx="10" fill="#08162b" opacity=".42"/>
+        <rect x="-44" y="-66" width="84" height="124" rx="10" fill="url(#arc-fp-paper)" stroke="#d6e6f7"/>
+        <text x="-35" y="-42" font-size="22" font-weight="bold" font-family="Georgia,serif" fill="#d93b52">A</text>
+        <path d="M0-9C-16-34-40-6 0 21 40-6 16-34 0-9" transform="translate(-27 -29) scale(.34)" fill="#d93b52"/>
+        <path d="M0-9C-16-34-40-6 0 21 40-6 16-34 0-9" transform="translate(-2 -3) scale(1.1)" fill="#d93b52"/>
+        <path d="M0-9C-16-34-40-6 0 21 40-6 16-34 0-9" transform="translate(23 41) rotate(180) scale(.34)" fill="#d93b52"/>
+      </g>
+    ))}
+    <path d="M128 45Q180 18 232 45" fill="none" stroke="#ffe194" stroke-width="2.6" stroke-dasharray="5 5" stroke-linecap="round"/>
+    <path d="M180 21q2 10 11 11-9 1-11 11-2-10-11-11 9-1 11-11" fill="#ffe194"/>
+  </g>}
+  {hearts && <g class="arc-fan">
+    <defs>
+      <linearGradient id="arc-ht-paper" x2=".7" y2="1">
+        <stop stop-color="#ffffff"/><stop offset="1" stop-color="#ffecf0"/>
+      </linearGradient>
+    </defs>
+    <path d="M286 38a24 24 0 1 0 21 36 19 19 0 1 1-21-36Z" fill="#ffe08d" opacity=".92"/>
+    {[
+      [-24, "10", "#d43350", "M0-9C-16-34-40-6 0 21 40-6 16-34 0-9"],
+      [25, "A", "#d43350", "M0-9C-16-34-40-6 0 21 40-6 16-34 0-9"],
+      [0, "Q", "#222036", "M0-22C-6-13-22-5-20 5Q-17 19-3 10L-7 21H7L3 10Q17 19 20 5C22-5 6-13 0-22"],
+    ].map(([angle, rank, ink, suit]) => (
+      <g transform={`rotate(${angle} 180 192)`} fill={String(ink)}>
+        <rect x="137" y="42" width="88" height="130" rx="10" fill="#230715" opacity=".44"/>
+        <rect x="133" y="36" width="88" height="130" rx="10" fill="url(#arc-ht-paper)" stroke="#f0d3dc"/>
+        <text x="140" y="60" font-size="22" font-weight="bold" font-family="Georgia,serif">{rank}</text>
+        <path d={String(suit)} transform="translate(150 72) scale(.34)"/>
+        <path d={String(suit)} transform="translate(177 103) scale(1.22)"/>
+        <path d={String(suit)} transform="translate(204 150) rotate(180) scale(.34)"/>
+      </g>
+    ))}
+  </g>}
+  {id === "gomoku" && <>
+    <defs>
+      <linearGradient id="arc-wood" x2=".25" y2="1">
+        <stop stop-color="#ffe1a8"/><stop offset="1" stop-color="#db914e"/>
+      </linearGradient>
+      {["black", "white"].map((color, i) => (
+        <radialGradient id={"arc-" + color} cx=".31" cy=".23" r=".82">
+          <stop stop-color={i ? "#fff" : "#6c6470"}/><stop offset=".56" stop-color={i ? "#fff5e5" : "#242237"}/><stop offset="1" stop-color={i ? "#c5b2ac" : "#0f0e19"}/>
+        </radialGradient>
+      ))}
+    </defs>
+    <g transform="translate(180 100) scale(.89) rotate(-12)">
+      <rect x="-92" y="-70" width="182" height="175" rx="9" fill="#251727" opacity=".4"/>
+      <rect x="-91" y="-78" width="182" height="170" rx="9" fill="#914520"/>
+      <rect x="-91" y="-84" width="182" height="168" rx="9" fill="url(#arc-wood)" stroke="#ffcc8c" stroke-width="2"/>
+      <g stroke="#8e512d" stroke-width="1.1">
+        {grid.slice(0,7).map(i=><path d={"M-75 " + (i*23-69) + "h150M" + (i*25-75) + " -69v138"} />)}
+      </g>
+      {[[0,0],[1,1],[2,2],[-1,-1],[-2,-2],[-2,-1],[-1,0],[0,-1],[1,0],[0,2]].map(([x,y], i) => (
+        <g transform={"translate("+x*25+" "+y*23+")"}>
+          <ellipse cy="3" rx="12" ry="10.5" fill="#582f1f" opacity=".45"/>
+          <ellipse rx="11.5" ry="10.8" fill={i < 5 ? "url(#arc-black)" : "url(#arc-white)"} />
+          {i===0 && <circle r="3.5" fill="#ff885e"/>}
+        </g>
+      ))}
+    </g>
+  </>}
+</svg>

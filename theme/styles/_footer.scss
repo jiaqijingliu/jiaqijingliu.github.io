@@ -1,0 +1,87 @@
+@use "config.scss" as c;
+
+footer {
+
+  flex: none;
+  padding: 1.7rem 1.5rem 1.8rem;
+  text-align: center;
+
+  border-top: 1px dashed color-mix(in srgb, var(--primary) 45%, transparent);
+}
+
+.footer__inner {
+  max-width: var(--reading-max);
+  margin: 0 auto;
+  display: flex;
+
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.footer__brand {
+  color: var(--primary);
+  font-family: var(--logo-font);
+  font-size: 1.4rem;
+  font-weight: var(--logo-weight);
+  line-height: 1.2;
+  text-decoration: none;
+}
+
+.footer__meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.3rem 1rem;
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.85rem;
+  line-height: 1.7;
+
+  a {
+    color: var(--primary);
+    text-decoration: none;
+    transition: color 0.15s ease;
+
+    &:hover {
+      color: var(--fg);
+      text-decoration: underline;
+    }
+  }
+}
+
+.footer__links {
+  display: flex;
+  align-items: center;
+  gap: 1.1rem;
+}
+
+.footer__ext {
+  position: relative;
+
+  &::before {
+    content: "";
+    position: absolute;
+    left: -0.55rem;
+    top: 50%;
+    width: 1px;
+    height: 0.85em;
+    background: var(--border);
+    transform: translateY(-50%);
+  }
+}
+
+@include c.mobile {
+  footer {
+    padding: 1.5rem 1.2rem 1.6rem;
+  }
+
+  .footer__links {
+    gap: 0.9rem;
+  }
+
+  .footer__ext::before {
+    left: -0.45rem;
+  }
+}

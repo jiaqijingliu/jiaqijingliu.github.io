@@ -4,22 +4,37 @@
   "private": true,
   "description": "StayInTop 个人站点",
   "scripts": {
-    "build": "npm run build:assets && npm run build:html",
-    "build:assets": "npm run build:css && npm run build:js",
-    "bump": "node scripts/bump.js",
-    "font:subset": "node scripts/subset-font.js",
-    "build:css": "sass --no-source-map --style=compressed dev/css/style.scss assets/css/style.css",
-    "build:js": "esbuild dev/js/main.js dev/js/site.js dev/js/bg.js dev/js/player.js dev/js/game-plane.js dev/js/game-snake.js dev/js/game-butterfly.js --bundle --minify --format=iife --outdir=assets/js --log-level=warning",
-    "build:html": "node scripts/build.js",
-    "build:blog": "node scripts/build.js",
-    "serve": "http-server -p 8080 -c-1"
+    "build": "node scripts/build.js",
+    "build:blog": "npm run build",
+    "build:html": "npm run build",
+    "bump": "npm run build",
+    "font:subset": "npm run build",
+    "serve": "node scripts/serve.js",
+    "dev": "node scripts/serve.js --watch",
+    "test": "npm run build && node --test scripts/*.test.js",
+    "check": "astro check && vue-tsc --noEmit",
+    "test:browser": "node scripts/browser.js",
+    "verify": "npm test && npm run check && npm run test:browser"
   },
   "devDependencies": {
+    "@astrojs/check": "0.9.10",
+    "@astrojs/language-server": "2.16.7",
+    "@astrojs/vue": "7.1.7",
+    "@types/node": "24.19.5",
+    "astro": "7.5.3",
     "esbuild": "^0.28.2",
+    "fontverter": "^2.0.0",
     "gray-matter": "^4.0.3",
-    "http-server": "^14.1.1",
+    "harfbuzzjs": "^1.6.2",
+    "highlight.js": "11.13.0",
     "marked": "^15.0.12",
+    "playwright": "1.66.1",
     "sass": "^1.103.1",
-    "subset-font": "^2.9.0"
+    "sharp": "0.34.5",
+    "subset-font": "^2.9.0",
+    "typescript": "6.0.3",
+    "vue": "3.5.48",
+    "vue-tsc": "3.4.4",
+    "yaml": "2.9.1"
   }
 }

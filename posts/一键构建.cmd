@@ -1,27 +1,12 @@
 @echo off
-rem Double-click to rebuild post pages, blog list and home "latest notes".
-rem Build only - no git commands. Commit and push yourself when ready.
-
 cd /d "%~dp0.."
-
-echo.
-echo ========================================
-echo   Building posts...
-echo ========================================
-echo.
-
-call npm run build:html
+echo Building StayInTop...
+call npm run build
 if errorlevel 1 (
-  echo.
-  echo [FAILED] See the error above and send it to Claude.
-  echo.
+  echo [FAILED] Check the errors above.
   pause
   exit /b 1
 )
-
-echo.
-echo [DONE] blog/ and the home list are updated.
-echo Preview: run "npm run serve" in the repo root, then open http://localhost:8080
-echo Publish: git add -A ^&^& git commit -m "..." ^&^& git push
-echo.
+echo [DONE] The site is ready in dist.
+echo Preview with "npm run serve" at http://127.0.0.1:8080/
 pause

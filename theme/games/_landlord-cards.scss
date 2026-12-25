@@ -1,0 +1,98 @@
+#game-landlord {
+  .dd-deck { position: absolute; width: 0; height: 0; }
+  .dd-stack {
+    display: grid;
+    width: 100%;
+    gap: 17px;
+    &:empty { display: none; }
+  }
+  [data-reserve] {
+    --w: clamp(34px, 4.5vw, 50px);
+    min-width: calc(3 * var(--w) + 8px);
+    margin-bottom: .55em;
+  }
+  [data-trick] { --w: clamp(48px, 6vw, 70px); gap: 6px; }
+  [data-hand] { --w: clamp(66px, 9vw, 99px); touch-action: none; }
+
+  .dd-row {
+    display: flex;
+    justify-content: center;
+    height: calc(var(--w) * 1.42);
+  }
+  .dd-card {
+    position: relative;
+    min-width: 0;
+    height: 100%;
+    flex: 0 1 calc(var(--w) + 4px);
+    color: #111927;
+    text-align: left;
+    overflow: visible;
+    &:last-child { flex: 0 0 var(--w); }
+    &.dd-red { color: #c01730; }
+    &:focus-visible { z-index: 2; outline: none; }
+    &:focus-visible .dd-paper { outline: 3px solid #73fff6; }
+    &[aria-pressed="true"]::before {
+      content: "";
+      position: absolute;
+      inset: -13px 0 0;
+    }
+    &[aria-pressed="true"] .dd-paper {
+      transform: translateY(-13px);
+      background: linear-gradient(140deg, #fffced, #ffe49c);
+      border-color: #b67821;
+      box-shadow: 0 0 0 1px #ffdf83, inset 0 0 0 2px #fff5d1, 0 8px 10px #00181455;
+    }
+  }
+  // 所有图案按完整牌宽绘制，拖选时以原来露出的列宽命中。
+  .dd-paper {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: var(--w);
+    height: 100%;
+    pointer-events: none;
+    background: linear-gradient(128deg, white 19%, #fffdfa 70%, #f4f2ee);
+    border: 1px solid #b6b4af;
+    border-radius: calc(var(--w) * .075);
+    box-shadow: inset 0 0 0 1px #fff, -2px 0 5px #13242140, 0 2px 0 #d2ccbe, 0 4px 6px #0419144d;
+    @media (prefers-reduced-motion: no-preference) { transition: transform .13s ease; }
+    svg { display: block; width: 100%; height: 100%; }
+  }
+  .dd-index {
+    position: absolute;
+    top: 3.6%;
+    left: 2.1%;
+    width: 17.7%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    color: inherit;
+    white-space: nowrap;
+    font: 700 calc(var(--w) * .255)/.94 "Times New Roman", serif;
+    b { display: block; transform: scaleX(.88); }
+    svg { margin-top: 9%; height: auto; aspect-ratio: 1; }
+  }
+  [data-rank="10"] .dd-index b { transform: scaleX(.74); letter-spacing: -.075em; padding-right: .075em; }
+  .dd-joker .dd-picture { transform: scale(.865); }
+  .dd-joker .dd-index { font: 700 calc(var(--w) * .195)/1.03 var(--text-font); }
+  .dd-inverse { inset: auto 2.1% 3.6% auto; transform: rotate(180deg); }
+  .dd-picture { position: absolute; inset: 0; }
+  .dd-back .dd-paper { background: #fffcf3; border-color: #ebcc96; }
+  [data-reserve] .dd-row { gap: 4px; }
+  [data-reserve] .dd-card { flex: 0 0 var(--w); }
+
+  // 鼠标经过或键盘聚焦可看全牌。完整牌面的悬浮区域不拦截相邻列。
+  @media (hover: hover) and (pointer: fine) {
+    [data-hand] .dd-card:hover { z-index: 3; }
+    [data-hand] .dd-card[aria-pressed="false"]:hover .dd-paper { transform: translateY(-6px); }
+  }
+
+  @media (max-width: 665px) {
+    [data-hand] { --w: clamp(50px, 14.9vw, 73px); }
+    [data-trick] { --w: clamp(45px, 12vw, 58px); }
+    [data-trick]:has(.dd-row + .dd-row) { --w: 34px; }
+    .dd-index { font-size: calc(var(--w) * .275); }
+    .dd-joker .dd-index { font-size: calc(var(--w) * .21); }
+    .dd-index svg { width: 103%; }
+  }
+}

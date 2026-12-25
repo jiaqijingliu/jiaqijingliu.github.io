@@ -1,0 +1,77 @@
+---
+import type { Post } from "../model";
+import PostCard from "./PostCard.astro";
+
+interface Props {
+  posts: Post[];
+}
+const { posts } = Astro.props;
+
+function counts(values: string[]) {
+  const totals = new Map<string, number>();
+  for (const value of values) {
+    if (value) totals.set(value, (totals.get(value) ?? 0) + 1);
+  }
+  return [...totals].sort(([a, n], [b, m]) => m - n || a.localeCompare(b, "zh-CN"));
+}
+
+const categories = counts(posts.map(post => post.category));
+const tags = counts(posts.flatMap(post => post.tags));
+const archive = counts(posts.flatMap(({ date }) => [date.slice(0, 4), date.slice(0, 7)]))
+  .sort(([a], [b]) => b.slice(0, 4).localeCompare(a.slice(0, 4)) || a.length - b.length || b.localeCompare(a));
+---
+<section class="cards-section" id="blog">
+  <h1>博客</h1>
+  <div class="under-line"></div>
+  <p class="blog-note">
+    记录学习和生活里的发现
+    <span class="blog-count" data-total={posts.length} aria-live="polite">共 {posts.length} 篇</span>
+  </p>
+  {categories.length > 0 && (
+    <div class="blog-cats" role="group" aria-label="按分类筛选笔记">
+      <button type="button" class="blog-cat-chip is-active" data-category="" aria-pressed="true">
+        全部<span class="blog-cat-chip__count">{posts.length}</span>
+      </button>
+      {categories.map(([category, count]) => (
+        <button type="button" class="blog-cat-chip" data-category={category} aria-pressed="false">
+          {category}<span class="blog-cat-chip__count">{count}</span>
+        </button>
+      ))}
+    </div>
+  )}
+
+  {posts.length > 0 && (
+    <div class="blog-filter" role="search" aria-label="筛选博客文章">
+      <input class="blog-search__input" type="search" aria-label="搜索文章" placeholder="搜索标题、标签或正文…" />
+      <select id="blog-tag" class="blog-filter__select" aria-label="按标签筛选" hidden={!tags.length}>
+        <option value="">全部标签</option>
+        {tags.map(([tag, count]) => <option value={tag}>{tag} · {count}</option>)}
+      </select>
+      <select id="blog-archive" class="blog-filter__select" aria-label="日期归档">
+        <option value="">日期归档</option>
+        {archive.map(([period, count]) => (
+          <option value={period}>
+            {period.length === 4 ? period + " 年" : period.replace("-", " 年 ") + " 月"} · {count}
+          </option>
+        ))}
+        <option value="range">自定义日期</option>
+      </select>
+      <button type="button" class="blog-filter__reset" hidden>清除筛选</button>
+      <div class="blog-date" hidden>
+        <label class="blog-date__label" for="blog-date-from">从</label>
+        <input class="blog-date__input blog-date__input--from" id="blog-date-from" type="date" />
+        <span class="blog-date__sep" aria-hidden="true">–</span>
+        <label class="blog-date__label" for="blog-date-to">到</label>
+        <input class="blog-date__input blog-date__input--to" id="blog-date-to" type="date" />
+      </div>
+    </div>
+  )}
+
+  <div class="blog-list">
+    {!posts.length && <p class="blog-empty">还没有发布的笔记。</p>}
+    {posts.map((post, i) => (
+      <PostCard post={post} repeatYear={post.date.slice(0, 4) === posts[i - 1]?.date.slice(0, 4)} />
+    ))}
+    <p class="blog-no-match" hidden>没有符合条件的文章，试试其他关键词或减少筛选条件。</p>
+  </div>
+</section>

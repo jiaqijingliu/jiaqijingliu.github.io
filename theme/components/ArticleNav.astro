@@ -1,0 +1,46 @@
+---
+import type { Post } from "../model";
+
+interface Props {
+  posts: Post[];
+  post: Post;
+}
+const { post, posts } = Astro.props;
+// 文章按新到旧排列。上一篇指发布时间更早的文章。
+const current = posts.findIndex(item => item.path === post.path);
+const previous = posts[current + 1];
+const next = posts[current - 1];
+
+// 优先选择有共同标签的文章，其次是同一分类，避免与相邻链接重复。
+const candidates = posts
+  .filter((_, i) => Math.abs(i - current) > 1)
+  .map(item => ({
+    item,
+    score: item.tags.filter(tag => post.tags.includes(tag)).length * 2
+      + Number(Boolean(post.category) && item.category === post.category),
+  }));
+const related = candidates.filter(({ score }) => score > 0).sort((a, b) => b.score - a.score);
+const more = (related.length ? related : candidates).slice(0, 3);
+---
+{current >= 0 && posts.length > 1 && (
+  <nav class="article-nav" aria-label="继续阅读">
+    <div class="article-nav__adjacent">
+      {previous && (
+        <a href={previous.path} rel="prev"><span>← 上一篇</span>{previous.title}</a>
+      )}
+      {next && (
+        <a href={next.path} rel="next"><span>下一篇 →</span>{next.title}</a>
+      )}
+    </div>
+    {more.length > 0 && (
+      <div class="article-nav__more">
+        <h2>{related.length ? "相关文章" : "更多笔记"}</h2>
+        <ul>
+          {more.map(({ item }) => (
+            <li><a href={item.path}>{item.title}</a><time datetime={item.date}>{item.date}</time></li>
+          ))}
+        </ul>
+      </div>
+    )}
+  </nav>
+)}

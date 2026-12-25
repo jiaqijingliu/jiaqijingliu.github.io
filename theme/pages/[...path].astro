@@ -1,0 +1,43 @@
+---
+import { readModel, type Model, type Page } from "../model";
+import Base from "../layouts/Base.astro";
+import Home from "../components/Home.astro";
+import Article from "../components/Article.astro";
+
+import BlogIndex from "../components/BlogIndex.astro";
+import About from "../components/About.astro";
+import Copyright from "../components/Copyright.astro";
+import Projects from "../components/Projects.astro";
+import Games from "../components/Games.astro";
+import NotFound from "../components/NotFound.astro";
+
+export function getStaticPaths() {
+  const model = readModel();
+  return model.pages.map(page => {
+    const key = page.path.slice(1);
+    const path = key.endsWith("/") ? key.slice(0, -1) : key.replace(/\.html$/, "");
+    return { cacheKey: page.cacheKey, params: { path: path || undefined }, props: { model, page } };
+  });
+}
+interface Props { model: Model; page: Page }
+const { model, page } = Astro.props;
+const boards = import.meta.glob<string>("../games/*.html", { query: "?raw", import: "default", eager: true });
+const board = page.game && boards["../games/" + page.game + ".html"];
+if (page.game && !board) throw new Error("缺少游戏模板 " + page.game);
+---
+<Base {model} {page}>
+  {page.route === "home" && <Home {model} />}
+  {page.post && <Article post={page.post} posts={model.posts} />}
+  {page.route === "blog" && <BlogIndex posts={model.posts} />}
+  {page.route === "about" && <About {model} />}
+  {page.route === "copyright" && <Copyright {model} />}
+  {page.route === "projects" && <Projects {model} />}
+  {page.route === "game" && (board ? (
+    <div class="arcade-shell">
+      <a class="arcade-back" href="/game/"><span aria-hidden="true">←</span> 返回游戏厅</a>
+      <noscript>请启用 JavaScript 后开始游戏。</noscript>
+      <Fragment set:html={board} />
+    </div>
+  ) : <Games {model} />)}
+  {page.route === "error" && <NotFound />}
+</Base>

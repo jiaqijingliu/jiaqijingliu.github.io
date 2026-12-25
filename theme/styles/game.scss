@@ -1,0 +1,142 @@
+// 游戏厅和返回链接共用此文件。各游戏的样式按需加载且限定在自己的根节点内。
+main#view[data-route="game"] {
+  width: min(92vw, 70rem);
+  max-width: 92vw;
+
+  &[data-game] {
+    margin: clamp(1rem, 3vh, 2rem) auto 3rem;
+    width: min(96vw, 72rem);
+    max-width: 96vw;
+    text-align: left;
+  }
+}
+
+.arcade-shell, main .arcade-page {
+  width: min(100%, 70rem);
+  margin: 0 auto;
+}
+
+.arcade-back {
+  display: inline-flex;
+  align-items: center;
+  padding: .45rem .4rem;
+  margin-bottom: .65rem;
+  color: var(--muted);
+  text-decoration: none;
+  font-size: .95rem;
+  gap: .55em;
+
+  span { font: 1.3em/1 system-ui, sans-serif; }
+  &:hover { color: var(--fg); text-decoration: underline; text-underline-offset: .25em; }
+}
+
+#game {
+  margin-bottom: 1rem;
+  .under-line { border-color: var(--fg); }
+  .game-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(1rem, 2vw, 1.65rem);
+    margin-top: clamp(2rem, 6vh, 3rem);
+  }
+}
+
+.game-card {
+  --tint: #3fc4a1;
+  &[data-id="landlord"] { --tint: #ac91f6; }
+  &[data-id="friends"] { --tint: #58b4f5; }
+  &[data-id="hearts"] { --tint: #f06c88; }
+  &[data-id="gomoku"] { --tint: #e8a053; }
+
+  display: flex;
+  flex-direction: column;
+  text-align: left;
+  color: var(--fg);
+  text-decoration: none;
+  border-radius: 1.1rem;
+  overflow: hidden;
+  background: var(--panel);
+  box-shadow: var(--card-shadow);
+  border: 1px solid var(--border);
+
+  .game-art {
+    display: block;
+    width: 100%;
+    aspect-ratio: 360 / 206;
+  }
+  &__body {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    padding: clamp(1rem, 1.85vw, 1.6rem);
+  }
+  &__heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: .5rem;
+    flex-wrap: wrap;
+    h2 { margin: 0; font-size: 1.45rem; }
+    span {
+      background-color: color-mix(in srgb, var(--tint) 14%, transparent);
+      color: color-mix(in srgb, var(--tint) 43%, var(--fg));
+      border-radius: 2em;
+      font-size: .82rem;
+      padding: .36em .8em;
+    }
+  }
+  p { line-height: 1.8; margin: .82em 0 1.4em; color: var(--muted); }
+  &__go {
+    margin-top: auto;
+    display: flex;
+    align-items: center;
+    gap: .5em;
+    color: color-mix(in srgb, var(--tint) 48%, var(--fg));
+    font-weight: bold;
+    svg { width: 1.2em; height: 1.2em; }
+  }
+  &:is(:hover, :focus-visible) {
+    box-shadow: var(--card-shadow-hover);
+    border-color: color-mix(in srgb, var(--tint) 55%, var(--border));
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    transition: translate .2s ease, box-shadow .2s, border-color .2s;
+    .game-card__go svg { transition: translate .2s ease; }
+    &:is(:hover, :focus-visible) {
+      translate: 0 -.3rem;
+      .game-card__go svg { translate: .35em; }
+    }
+  }
+}
+
+@media (max-width: 840px) {
+  #game .game-grid {
+    grid-template-columns: 100%;
+    max-width: 37rem;
+    margin-inline: auto;
+  }
+  .game-card {
+    flex-direction: row;
+    align-items: center;
+    .game-art { width: 38%; border-radius: .75rem; margin-left: .8rem; }
+    p { margin: .55em 0 .8em; font-size: .93rem; line-height: 1.6; }
+  }
+}
+
+@media (max-width: 560px) {
+  #game .game-grid { max-width: 29rem; margin-top: 1.6rem; }
+  .game-card {
+    display: grid;
+    grid-template-columns: 35% 1fr;
+    padding: .85rem;
+    gap: .85rem;
+    .game-art { width: 100%; aspect-ratio: 1; margin: 0; }
+    .arc-fan { transform-origin: center; transform: scale(.84); }
+    &__body { padding: 0; }
+    &__heading { gap: .4rem; }
+    &__heading h2 { font-size: 1.25rem; }
+    &__heading span { font-size: .75rem; padding-inline: .62em; }
+    p { font-size: .89rem; }
+    &__go { font-size: .9rem; }
+  }
+}

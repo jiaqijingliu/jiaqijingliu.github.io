@@ -1,0 +1,175 @@
+// 纸牌游戏共用的牌面排版、点选抬起、顶栏和说明弹窗基础样式。
+@mixin card-game-shell {
+  --gold: #ffe09c;
+  --gap: clamp(8px, 1.3vw, 16px);
+  --size: clamp(15px, 1rem, 19px);
+  max-width: 65rem;
+  font-size: var(--size);
+  line-height: 1.35;
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+
+  button {
+    background: none;
+    font: inherit;
+    color: inherit;
+    margin: 0;
+    cursor: pointer;
+    padding: 0;
+    border: 0;
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+    &:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+    &:disabled { cursor: default; }
+  }
+
+  .cg-header {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: .55em;
+    margin: 0 .25em .85em;
+    h1 { font-size: clamp(1.55rem, 4vw, 2.2rem); margin: 0 auto 0 0; }
+    svg { width: 1.12em; height: 1.12em; }
+  }
+  .cg-header button, dialog button {
+    display: inline-flex;
+    align-items: center;
+    gap: .36em;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: .65em;
+    min-height: 2.55em;
+    padding: .42em .78em;
+    &:hover { border-color: currentColor; }
+  }
+  .cg-header button[aria-pressed] {
+    .cg-off { display: none; }
+    &[aria-pressed="false"] {
+      color: var(--muted);
+      .cg-off { display: block; }
+      .cg-on { display: none; }
+    }
+  }
+
+  .cg-tip {
+    text-align: center;
+    color: var(--muted);
+    font-size: .92em;
+    line-height: 1.7;
+  }
+
+  dialog {
+    font-size: var(--size);
+    width: min(92vw, 34rem);
+    max-height: 80dvh;
+    overflow: auto;
+    background: var(--surface);
+    padding: 1.4em;
+    line-height: 1.7;
+    color: var(--fg);
+    border-radius: 1em;
+    border: 1px solid var(--border);
+    &::backdrop { background: #030816a8; }
+    h2 { margin: 0 0 .5em; }
+    p { margin: .65em 0; }
+    form { text-align: right; margin-top: 1em; }
+  }
+}
+
+@mixin card-pieces {
+  .cg-deck { position: absolute; width: 0; height: 0; }
+  .cg-stack {
+    display: grid;
+    width: 100%;
+    gap: 14px;
+    &:empty { display: none; }
+  }
+  .cg-row {
+    display: flex;
+    justify-content: center;
+    height: calc(var(--w) * 1.42);
+  }
+  .cg-card {
+    position: relative;
+    min-width: 0;
+    height: 100%;
+    flex: 0 1 calc(var(--w) + 4px);
+    color: #111927;
+    text-align: left;
+    overflow: visible;
+    &:last-child { flex: 0 0 var(--w); }
+    &.cg-red { color: #c01730; }
+    &:focus-visible { z-index: 3; outline: none; }
+    &:focus-visible .cg-paper { outline: 3px solid #73fff6; }
+    &[aria-pressed="true"]::before {
+      content: "";
+      position: absolute;
+      inset: -13px 0 0;
+    }
+    &[aria-pressed="true"] .cg-paper {
+      transform: translateY(-13px);
+      background: linear-gradient(140deg, #fffced, #ffe49c);
+      border-color: #b67821;
+      box-shadow: 0 0 0 1px #ffdf83, inset 0 0 0 2px #fff5d1, 0 8px 10px #00181455;
+    }
+    &.is-dimmed .cg-paper {
+      filter: brightness(.68) saturate(.65);
+    }
+    &.is-marked .cg-paper {
+      box-shadow: inset 0 0 0 2px #f6bf49, -2px 0 5px #13242140, 0 2px 0 #d2ccbe, 0 4px 6px #0419144d;
+    }
+  }
+  .cg-paper {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: var(--w);
+    height: 100%;
+    pointer-events: none;
+    background: linear-gradient(128deg, white 19%, #fffdfa 70%, #f4f2ee);
+    border: 1px solid #b6b4af;
+    border-radius: calc(var(--w) * .075);
+    box-shadow: inset 0 0 0 1px #fff, -2px 0 5px #13242140, 0 2px 0 #d2ccbe, 0 4px 6px #0419144d;
+    @media (prefers-reduced-motion: no-preference) { transition: transform .13s ease, filter .15s ease; }
+    svg { display: block; width: 100%; height: 100%; }
+  }
+  .cg-index {
+    position: absolute;
+    top: 3.6%;
+    left: 2.1%;
+    width: 18.2%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    color: inherit;
+    white-space: nowrap;
+    font: 700 calc(var(--w) * .255)/.94 "Times New Roman", serif;
+    b { display: block; transform: scaleX(.88); }
+    svg { margin-top: 9%; height: auto; aspect-ratio: 1; }
+  }
+  [data-rank="10"] .cg-index b { transform: scaleX(.74); letter-spacing: -.075em; padding-right: .075em; }
+  .cg-joker .cg-picture { transform: scale(.865); }
+  .cg-joker .cg-index { font: 700 calc(var(--w) * .195)/1.03 var(--text-font); }
+  .cg-inverse { inset: auto 2.1% 3.6% auto; transform: rotate(180deg); }
+  .cg-picture { position: absolute; inset: 0; }
+  .cg-back .cg-paper { background: #fffcf3; border-color: #ebcc96; }
+  .cg-badge {
+    position: absolute;
+    left: 4%;
+    bottom: 4%;
+    min-width: 1.3em;
+    padding: .08em .22em;
+    border-radius: .32em;
+    background: #d68516;
+    color: #fffef5;
+    font: 700 calc(var(--w) * .15)/1.12 var(--text-font);
+    text-align: center;
+    box-shadow: 0 1px 3px #00000044;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    [data-hand] .cg-card:enabled:hover { z-index: 4; }
+    [data-hand] .cg-card:enabled[aria-pressed="false"]:hover .cg-paper { transform: translateY(-6px); }
+  }
+}

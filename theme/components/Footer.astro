@@ -1,0 +1,18 @@
+---
+import type { Model } from "../model";
+interface Props { site: Model["site"] }
+const { site } = Astro.props;
+---
+<footer>
+  <div class="footer__inner">
+    <a class="footer__brand" href="/">{site.name}</a>
+    <p class="footer__meta">
+      <span class="footer__copy">&copy; <span id="year">{new Date().getUTCFullYear()}</span> {site.name} &middot; All rights reserved</span>
+      <span class="footer__links">
+        <a href="/copyright.html">版权声明</a>
+        <a href="/feed.xml">RSS</a>
+        <a class="footer__ext" href={site.github} target="_blank" rel="noopener">GitHub</a>
+      </span>
+    </p>
+  </div>
+</footer>

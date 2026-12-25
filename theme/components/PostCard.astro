@@ -1,0 +1,31 @@
+---
+import type { Post } from "../model";
+
+interface Props {
+  post: Post;
+  repeatYear?: boolean;
+}
+
+const { post, repeatYear } = Astro.props;
+---
+<article class="blog-row" data-date={post.date} data-category={post.category} data-tags={post.tags.join(",")}>
+  <time class="blog-row__date" datetime={post.date}>
+    <span class:list={["blog-row__year", { "is-repeat": repeatYear }]}>{post.date.slice(0, 4)}</span>
+    <span class="blog-row__md">{post.date.slice(5)}</span>
+  </time>
+  <div class="blog-row__body">
+    <h2 class="blog-row__title">
+      <a href={post.path}>{post.title}</a>
+      <span class="blog-row__arrow" aria-hidden="true">→</span>
+    </h2>
+    <p class="blog-row__summary">{post.summary}</p>
+    <p class="blog-row__summary blog-row__excerpt" hidden></p>
+    <div class="blog-meta">
+      {post.category && <a class="blog-cat" href={`/blog/?category=${encodeURIComponent(post.category)}`}>{post.category}</a>}
+      <span class="blog-read">约 {post.readTime} 分钟</span>
+      <div class="blog-tags">
+        {post.tags.map(tag => <a class="tag" href={`/blog/?tag=${encodeURIComponent(tag)}`}>{tag}</a>)}
+      </div>
+    </div>
+  </div>
+</article>

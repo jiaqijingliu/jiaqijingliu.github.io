@@ -1,0 +1,365 @@
+@use "config.scss" as c;
+
+main .post {
+  max-width: var(--reading-max);
+  margin: 0 auto;
+  text-align: left;
+}
+
+main .post__tags a { text-decoration: none; }
+main .post__tags a:hover { text-decoration: underline; }
+
+main .post__back {
+  display: inline-block;
+  margin-bottom: 1.6rem;
+  color: var(--muted);
+  font-size: 0.85rem;
+  text-decoration: none;
+  &:hover {
+    color: var(--primary);
+  }
+}
+
+main .post__title {
+  margin: 0 0 0.9rem;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+
+main .post__meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem;
+  padding-bottom: 1.3rem;
+  margin-bottom: 2.2rem;
+  border-bottom: 1px solid var(--border);
+  time,
+  .post__read {
+    color: var(--muted);
+    font-size: 0.85rem;
+  }
+}
+
+main .post__tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+}
+
+main .post-toc {
+  margin: 0 0 2.2rem;
+  border: 1px solid var(--border);
+  border-radius: 0.6rem;
+  background: var(--surface);
+  font-size: 0.88rem;
+
+  &__title {
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 0.65rem 0.95rem;
+    color: var(--muted);
+    font-size: 0.86rem;
+    cursor: pointer;
+    user-select: none;
+    list-style: none;
+    &::-webkit-details-marker {
+      display: none;
+    }
+
+    &::after {
+      content: "▾";
+      margin-left: auto;
+      font-size: 0.8rem;
+      transition: transform 0.15s ease;
+    }
+  }
+
+  &__box[open] &__title::after {
+    transform: rotate(180deg);
+  }
+
+  &__count {
+    opacity: 0.75;
+  }
+
+  &__list {
+    margin: 0;
+    padding: 0.35rem 0.55rem 0.7rem;
+    border-top: 1px solid var(--border);
+    list-style: none;
+  }
+
+  &__item {
+    a {
+      display: block;
+      padding: 0.24rem 0.4rem 0.24rem 0.6rem;
+      color: var(--muted);
+      text-decoration: none;
+      line-height: 1.5;
+      border-left: 2px solid transparent;
+      &:hover,
+      &:focus-visible,
+      &.is-active {
+        color: var(--primary);
+        border-left-color: var(--primary);
+      }
+      &.is-active {
+        font-weight: 600;
+      }
+    }
+
+    &--lvl1 a {
+      padding-left: 1.45rem;
+    }
+    &--lvl2 a {
+      padding-left: 2.3rem;
+    }
+    &--lvl3 a {
+      padding-left: 3.15rem;
+    }
+  }
+}
+
+@media (min-width: 1080px) {
+  main .post:has(.post-toc) {
+    --toc-w: clamp(10rem, 14vw, 13rem);
+    --toc-gap: clamp(1.5rem, 2.5vw, 2.5rem);
+    max-width: min(
+      calc(var(--reading-max) + var(--toc-w) + var(--toc-gap)),
+      100%
+    );
+  }
+
+  main .post:has(.post-toc) > :not(.post__body) {
+    max-width: calc(100% - var(--toc-w) - var(--toc-gap));
+  }
+
+  main .post__body:has(.post-toc) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) var(--toc-w);
+    column-gap: var(--toc-gap);
+    align-items: start;
+  }
+
+  main .post__body:has(.post-toc) .post__content {
+    grid-column: 1;
+    grid-row: 1;
+    min-width: 0;
+  }
+
+  main .post__body:has(.post-toc) .post-toc {
+    grid-column: 2;
+    grid-row: 1;
+    position: sticky;
+    top: calc(var(--nav-h) + 1.5rem);
+
+    max-height: 100vh;
+    max-height: calc(100dvh - var(--nav-h) - 3rem);
+    margin: 0;
+    overflow-y: auto;
+
+    overscroll-behavior: contain;
+    scrollbar-width: thin;
+    &::-webkit-scrollbar {
+      width: 4px;
+    }
+    &::-webkit-scrollbar-thumb {
+      background: var(--border);
+      border-radius: 2px;
+    }
+  }
+
+  main .post__body:has(.post-toc) .post-toc__title {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    background: var(--surface);
+  }
+}
+
+main .post__lang-split {
+  display: flex;
+  align-items: center;
+  gap: 1.1rem;
+  margin: 3.5rem 0 2.6rem;
+  color: var(--muted);
+  font-size: 0.78rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  &::before,
+  &::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+  }
+}
+
+main .post__content {
+  line-height: 1.85;
+  overflow-wrap: anywhere;
+  pre { overflow-wrap: normal; }
+
+  h2,
+  h3,
+  h4 {
+    line-height: 1.4;
+  }
+
+  h2 {
+    margin: 2.6rem 0 0.9rem;
+    padding-left: 0.7rem;
+    font-size: 1.35rem;
+    border-left: 0.2rem solid var(--primary);
+  }
+
+  h3 {
+    margin: 2rem 0 0.6rem;
+    font-size: 1.12rem;
+  }
+
+  p {
+    margin: 0 0 1.1rem;
+  }
+
+  ul,
+  ol {
+    margin: 0 0 1.1rem;
+    padding-left: 1.4rem;
+  }
+
+  li {
+    margin-bottom: 0.45rem;
+    &::marker {
+      color: var(--primary);
+    }
+  }
+
+  strong {
+    color: var(--fg);
+  }
+
+  a {
+    color: var(--primary);
+    text-decoration: none;
+    &:hover {
+      text-decoration: underline;
+    }
+  }
+
+  hr {
+    height: 0;
+    margin: 2.5rem 0;
+    border: 0;
+    border-top: 1px solid var(--border);
+  }
+
+  blockquote {
+    margin: 1.5rem 0;
+    padding: 0.1rem 0 0.1rem 1.1rem;
+    border-left: 0.2rem solid var(--border);
+    color: var(--muted);
+    p:last-child {
+      margin-bottom: 0;
+    }
+  }
+
+  img {
+    max-width: 100%;
+    height: auto;
+    border-radius: 0.5rem;
+  }
+
+  .post-figure {
+    margin: 1.25rem auto 1.75rem;
+    text-align: center;
+    line-height: 0;
+
+    a {
+      display: inline-block;
+      width: var(--post-image-width, auto);
+      max-width: min(100%, var(--post-image-width, 480px));
+      border-radius: 0.5rem;
+      cursor: zoom-in;
+    }
+
+    img { display: block; }
+  }
+
+  // 只有指定等宽时才铺满插图栏，默认保留小图原宽。
+  &.has-image-width .post-figure img {
+    width: 100%;
+
+    // 防止编辑器粘贴的缩放和偏移再次改变显示宽度。
+    &[style] {
+      zoom: 1 !important;
+      margin-inline: 0 !important;
+      width: 100% !important;
+      height: auto !important;
+    }
+  }
+
+  pre {
+    margin: 0 0 1.3rem;
+    padding: 1rem 1.2rem;
+    overflow-x: auto;
+    border: 1px solid var(--border);
+    border-radius: 0.6rem;
+    background: color-mix(in srgb, var(--fg) 6%, var(--surface));
+    line-height: 1.65;
+
+    code {
+      padding: 0;
+      background: none;
+      color: var(--fg);
+      font-size: 0.85rem;
+    }
+  }
+
+  table {
+    display: block;
+    overflow-x: auto;
+    width: 100%;
+    margin: 0 0 1.3rem;
+    border-collapse: collapse;
+    font-size: 0.9rem;
+    th,
+    td {
+      padding: 0.5rem 0.8rem;
+      text-align: left;
+      border: 1px solid var(--border);
+    }
+    th {
+      background: color-mix(in srgb, var(--primary) 10%, transparent);
+      color: var(--primary);
+    }
+  }
+}
+
+main .post__license {
+  margin-top: 2.5rem;
+  padding-top: 1.2rem;
+  border-top: 1px dashed var(--border);
+  color: var(--muted);
+  font-size: 0.86rem;
+  line-height: 1.8;
+  a {
+    color: var(--primary);
+    text-decoration: none;
+    &:hover {
+      text-decoration: underline;
+    }
+  }
+}
+
+@include c.mobile {
+  main .post__title {
+    font-size: 1.5rem;
+  }
+  main .post__content pre {
+    padding: 0.8rem 0.9rem;
+    font-size: 0.82rem;
+  }
+}

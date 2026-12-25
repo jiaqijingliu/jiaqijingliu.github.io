@@ -1,0 +1,23 @@
+.post-offline {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .6rem .9rem;
+  margin-top: 2rem;
+  color: var(--muted);
+  font-size: .88rem;
+  line-height: 1.5;
+
+  button {
+    padding: .55rem 1rem;
+    border: 1px solid var(--border);
+    border-radius: 1.5rem;
+    font: inherit;
+    color: var(--fg);
+    background: var(--surface);
+    cursor: pointer;
+
+    &:hover { border-color: var(--primary); }
+    &:disabled { opacity: .65; cursor: wait; }
+  }
+}

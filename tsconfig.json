@@ -1,0 +1,24 @@
+{
+  "extends": "astro/tsconfigs/strict",
+  "include": [
+    ".astro/types.d.ts",
+    "theme/**/*.ts",
+    "theme/**/*.astro",
+    "theme/**/*.vue"
+  ],
+  "exclude": [
+    "dist",
+    "node_modules",
+    ".legacy",
+    ".site-build-*"
+  ],
+  "compilerOptions": {
+    "allowJs": true,
+    "moduleDetection": "force",
+    "checkJs": false,
+    "types": [
+      "node",
+      "astro/client"
+    ]
+  }
+}

@@ -1,0 +1,151 @@
+#game-landlord {
+  .dd-fx {
+    position: absolute;
+    inset: 0;
+    z-index: 4;
+    max-width: 600px;
+    margin-inline: auto;
+    display: grid;
+    grid-template: 100% / 100%;
+    place-items: center;
+    overflow: hidden;
+    pointer-events: none;
+    isolation: isolate;
+    --spark-time: 500ms;
+
+    > * {
+      grid-area: 1 / 1;
+      animation-duration: 860ms;
+      animation-fill-mode: both;
+      animation-timing-function: linear;
+    }
+    svg { display: block; overflow: visible; }
+    .dd-fx-bomb, .dd-fx-plane, .dd-fx-rocket {
+      filter: drop-shadow(0 4px 2px #0825236b);
+    }
+    .dd-fx-bomb {
+      width: clamp(75px, 11vw, 96px);
+      transform-origin: 43% 60%;
+      animation-name: dd-fx-toss;
+    }
+    .dd-fx-wick {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: dd-fx-flicker 82ms ease-in-out 4 alternate;
+    }
+    .dd-fx-blast {
+      width: min(80%, 228px);
+      animation-name: dd-fx-burst;
+    }
+    .dd-fx-ring {
+      width: min(92%, 306px);
+      animation-name: dd-fx-ripple;
+    }
+    .dd-fx-rocket {
+      width: clamp(76px, 10vw, 99px);
+      animation-name: dd-fx-lift;
+    }
+    .dd-fx-flame {
+      transform-box: fill-box;
+      transform-origin: top;
+      animation: dd-fx-flicker 65ms ease-in-out 11 alternate;
+    }
+    .dd-fx-pass {
+      display: grid;
+      place-items: center;
+      width: 100%;
+      height: 100%;
+      animation-name: dd-fx-fly;
+    }
+    .dd-fx-plane { width: min(52%, 194px); }
+    .dd-fx-prop {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: dd-fx-spin 160ms linear 5;
+    }
+    .dd-fx-wake {
+      width: 100%;
+      height: 86%;
+      stroke-dasharray: 100;
+      animation-name: dd-fx-trail;
+    }
+    &[data-effect="plane"] { --spark-time: 290ms; }
+    &[data-effect="rocket"] { --spark-time: 400ms; }
+    i {
+      position: absolute;
+      width: 10px;
+      height: 10px;
+      border-radius: 2px;
+      background: #ffc745;
+      animation-name: dd-fx-spark;
+      animation-duration: var(--spark-time);
+      animation-timing-function: ease-out;
+      &:nth-of-type(odd) {
+        width: 16px;
+        height: 16px;
+        background: #fff9b6;
+        clip-path: polygon(50% 0, 62% 36%, 100% 50%, 63% 62%, 50% 100%, 38% 63%, 0 50%, 38% 37%);
+      }
+      &:nth-of-type(4n) {
+        width: 6px;
+        height: 14px;
+        background: #ff813b;
+      }
+    }
+    &[data-effect="plane"] i:nth-of-type(even) { background: #8fe8ff; }
+  }
+
+  @keyframes dd-fx-toss {
+    0% { opacity: 0; transform: translate(-155%, 30%) rotate(-105deg) scale(.26); }
+    15% { opacity: 1; transform: translate(-88%, -38%) rotate(-44deg) scale(.84); }
+    22% { transform: translate(-52%, -36%) rotate(-26deg) scale(.95); }
+    32% { transform: translate(5%, 17%) rotate(8deg) scale(1.1, .86); }
+    37% { opacity: 1; transform: translate(5%, -6%) rotate(5deg) scale(.95, 1.02); }
+    41%, 100% { opacity: 0; transform: translate(5%, 0) scale(.2); }
+  }
+  @keyframes dd-fx-flicker {
+    from { transform: scale(1.1, .7); }
+    to { transform: scale(.95, 1.1); }
+  }
+  @keyframes dd-fx-burst {
+    0%, 35% { opacity: 0; transform: scale(.05) rotate(-9deg); }
+    43% { opacity: 1; transform: scale(1.04) rotate(2deg); }
+    50% { opacity: 1; transform: scale(.92) rotate(-2deg); }
+    65%, 100% { opacity: 0; transform: scale(1.22) rotate(4deg); }
+  }
+  @keyframes dd-fx-ripple {
+    0%, 38% { opacity: 0; transform: scale(.2); }
+    47% { opacity: 1; transform: scale(.75); }
+    69% { opacity: .65; transform: scale(1); }
+    95%, 100% { opacity: 0; transform: scale(1.26); }
+  }
+  @keyframes dd-fx-lift {
+    0% { opacity: 0; transform: translate(-90%, 87%) rotate(18deg) scale(.52); }
+    18% { opacity: 1; transform: translate(-70%, 41%) rotate(21deg) scale(.9); }
+    27% { transform: translate(-60%, 44%) rotate(28deg) scale(.88); }
+    45% { transform: translate(0, 4%) rotate(34deg) scale(1); }
+    58% { opacity: 1; transform: translate(69%, -56%) rotate(39deg) scale(.98); }
+    74%, 100% { opacity: 0; transform: translate(164%, -141%) rotate(42deg) scale(.65); }
+  }
+  @keyframes dd-fx-fly {
+    0% { opacity: 0; transform: translate(-80%, 28%) rotate(-3deg); }
+    17% { opacity: 1; transform: translate(-49%, 18%) rotate(-4deg); }
+    40% { transform: translate(-10%, 3%) rotate(-10deg); }
+    57% { transform: translate(12%, 0) rotate(-5deg); }
+    75% { opacity: 1; transform: translate(48%, -17%) rotate(-12deg); }
+    92%, 100% { opacity: 0; transform: translate(84%, -46%) rotate(-15deg); }
+  }
+  @keyframes dd-fx-spin { to { transform: rotate(360deg); } }
+  @keyframes dd-fx-trail {
+    0%, 20% { stroke-dashoffset: 100; opacity: 0; }
+    40% { stroke-dashoffset: 76; opacity: .85; }
+    78% { stroke-dashoffset: 0; opacity: .3; }
+    100% { stroke-dashoffset: -32; opacity: 0; }
+  }
+  @keyframes dd-fx-spark {
+    from { transform: translate(-50%, -50%) rotate(0deg); opacity: 0; scale: .1; }
+    20% { opacity: 1; scale: 1; }
+    62% { opacity: .9; }
+    to { transform: translate(var(--dx), var(--dy)) rotate(170deg); opacity: 0; scale: .3; }
+  }
+}

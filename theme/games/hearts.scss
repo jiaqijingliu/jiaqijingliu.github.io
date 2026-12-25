@@ -1,0 +1,325 @@
+@use "card-table" as ct;
+@use "hearts-fullscreen";
+
+#game-hearts {
+  @include ct.card-game-shell;
+  @include ct.card-pieces;
+
+  .ht-table {
+    position: relative;
+    isolation: isolate;
+    padding: clamp(14px, 2vw, 24px) clamp(12px, 2.8vw, 36px);
+    color: #fff6f8;
+    background:
+      radial-gradient(ellipse at 50% 42%, #9d34585c, transparent 72%),
+      repeating-linear-gradient(45deg, #ffd1df10 0 1px, transparent 1px 3px),
+      linear-gradient(165deg, #68213b, #310f1f 82%);
+    border-radius: clamp(18px, 3vw, 32px);
+    border: 1px solid #d496a880;
+    box-shadow: inset 0 0 44px #1d030d99, inset 0 0 0 5px #29071454, var(--card-shadow);
+    user-select: none;
+    &::before {
+      content: "";
+      position: absolute;
+      inset: 6px;
+      border: 1px solid #ffd5e038;
+      border-radius: inherit;
+      pointer-events: none;
+    }
+  }
+
+  .ht-opponents {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(6px, 1.4vw, 14px);
+    align-items: start;
+  }
+
+  .ht-seat {
+    display: flex;
+    align-items: center;
+    gap: .58em;
+    min-width: 0;
+    padding: .35em .5em;
+    border-radius: .8em;
+    background: #2b0a1850;
+    border: 1px solid #ffd1df24;
+    svg {
+      flex: 0 0 auto;
+      width: clamp(36px, 4.8vw, 56px);
+      height: auto;
+      border-radius: 50%;
+      outline: 3px solid #ffffff34;
+    }
+    &.is-current {
+      border-color: #ffe09c88;
+      background: #4e182e78;
+      svg { outline-color: var(--gold); box-shadow: 0 0 14px #ffe09c55; }
+    }
+    &.is-winner {
+      border-color: #ff9cb5a0;
+      svg { outline-color: #ff9ab2; }
+    }
+  }
+
+  .ht-seat-info { min-width: 0; flex: 1 1 auto; }
+  .ht-seat-top {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: .35em;
+    strong { font-size: .96em; }
+  }
+  .ht-pts {
+    font-size: .78em;
+    font-weight: 700;
+    padding: .08em .46em;
+    border-radius: 999px;
+    background: #ffffff1c;
+    color: #f7dbe4;
+    &[data-hot="true"] {
+      background: #e1395f44;
+      color: #ffbfd0;
+      border: 1px solid #ff709366;
+    }
+  }
+  .ht-total, .ht-count {
+    display: block;
+    font-size: .84em;
+    color: #f4d3de;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .ht-total { margin-top: .1em; color: var(--gold); }
+
+  .ht-meta-bar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: .5em;
+    margin-top: .7em;
+  }
+  .ht-pill {
+    display: inline-flex;
+    align-items: center;
+    padding: .26em .72em;
+    border-radius: 999px;
+    background: #2809177d;
+    border: 1px solid #ffd4e030;
+    font-size: .86em;
+    color: #ffe6ee;
+  }
+  .ht-broken-pill[data-broken="true"] {
+    background: #a51f4466;
+    border-color: #ff7e9f88;
+    color: #ffd0dc;
+    font-weight: 600;
+  }
+
+  .ht-center {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: clamp(198px, 26svh, 252px);
+    text-align: center;
+    gap: 8px;
+    padding-block: .4em;
+  }
+  .ht-caption { color: var(--gold); font-size: 1.18em; font-weight: bold; }
+  .ht-status { font-size: .94em; color: #ffedf2; max-width: 42rem; }
+
+  // 四方位吃墩桌面：上(北/阿岚)、左(西/青禾)、右(东/小舟)、下(南/你)
+  .ht-compass {
+    --w: clamp(46px, 5.6vw, 64px);
+    display: grid;
+    grid-template-areas:
+      "w n e"
+      "w s e";
+    grid-template-columns: repeat(3, minmax(calc(var(--w) + 10px), auto));
+    align-items: center;
+    justify-items: center;
+    gap: 5px clamp(10px, 2.6vw, 30px);
+    padding: .15em 0;
+  }
+  .ht-slot-n { grid-area: n; }
+  .ht-slot-w { grid-area: w; }
+  .ht-slot-e { grid-area: e; }
+  .ht-slot-s { grid-area: s; }
+
+  .ht-slot {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 3px;
+    .ht-slot-tag { font-size: .74em; color: #e8c4d0; }
+    .ht-slot-card {
+      width: var(--w);
+      height: calc(var(--w) * 1.42);
+      border-radius: calc(var(--w) * .085);
+      border: 1px dashed #ffd1df38;
+      background: #24071440;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      .cg-card { flex: 0 0 var(--w); }
+    }
+    &.is-filled .ht-slot-card {
+      border-style: solid;
+      border-color: transparent;
+      background: transparent;
+    }
+    &.is-winner .ht-slot-card .cg-paper {
+      box-shadow: 0 0 0 2px #ffe09c, 0 0 18px #ffe09c88;
+    }
+    &.is-penalty .ht-slot-card .cg-paper {
+      box-shadow: 0 0 0 2px #ff6e91, 0 0 18px #ff547d99;
+    }
+  }
+
+  .ht-scoreboard {
+    width: min(100%, 27rem);
+    background: #270917a8;
+    border: 1px solid #ffd1df38;
+    border-radius: .9em;
+    padding: .65em .9em;
+    font-variant-numeric: tabular-nums;
+  }
+  .ht-sb-head, .ht-sb-row {
+    display: grid;
+    grid-template-columns: 3em 1fr 3.6em 3.6em;
+    align-items: center;
+    gap: .4em;
+    padding: .34em .2em;
+    text-align: left;
+    span:nth-child(n+3), b { text-align: right; }
+  }
+  .ht-sb-head {
+    font-size: .82em;
+    color: #e6bfcc;
+    border-bottom: 1px solid #ffd1df2a;
+  }
+  .ht-sb-row {
+    font-size: .94em;
+    border-bottom: 1px solid #ffd1df14;
+    &:last-child { border-bottom: 0; }
+    &.is-me { color: var(--gold); }
+    &.is-moon { background: #ffe09c1a; border-radius: .4em; }
+  }
+
+  .ht-controls, .ht-controls > div {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: var(--gap);
+  }
+  .ht-controls {
+    button {
+      font-size: 1.02em;
+      font-weight: bold;
+      border: 1px solid #ffd9e563;
+      background: #441227b8;
+      border-radius: .68em;
+      height: 2.55em;
+      min-height: 40px;
+      min-width: clamp(68px, 19vw, 6.8em);
+      padding-inline: .9em;
+      box-shadow: 0 3px 0 #23061378;
+      &.ht-main {
+        background: linear-gradient(#ffe5ab, #efb856);
+        color: #482808;
+        border-color: #ffe6a6;
+        box-shadow: 0 3px 0 #a76526;
+      }
+      &:disabled { opacity: .48; box-shadow: none; }
+      &:enabled:hover { filter: brightness(1.14); border-color: #fff; }
+      &:enabled:active { translate: 0 2px; box-shadow: none; }
+    }
+  }
+
+  .ht-self {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: .4em .75em;
+    margin: .9em .25em 1.05em;
+    strong { color: var(--gold); }
+    span { font-size: .88em; }
+    .ht-self-meta { display: flex; align-items: center; flex-wrap: wrap; gap: .55em; }
+    [data-selection] { color: var(--gold); margin-left: auto; }
+  }
+
+  [data-hand] { --w: clamp(64px, 8.6vw, 96px); touch-action: none; }
+
+  .ht-last-summary { margin: 0 0 .9em; color: var(--muted); }
+  .ht-last-grid {
+    --w: clamp(54px, 14vw, 76px);
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: .65em;
+    justify-items: center;
+  }
+  .ht-last-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: .4em;
+    font-size: .85em;
+    .cg-card { flex: none; width: var(--w); height: calc(var(--w) * 1.42); }
+    &.is-winner > span:first-child { color: var(--primary); font-weight: bold; }
+  }
+
+  @media (max-width: 665px) {
+    font-size: clamp(13px, 3.8vw, 16px);
+    .cg-header {
+      gap: .4em;
+      h1 { font-size: clamp(20px, 6.4vw, 27px); }
+      button { min-height: 38px; min-width: 38px; justify-content: center; padding: .4em .5em; }
+      button[aria-pressed] span, [data-action="fullscreen"] span, [data-action="last-trick"] span { display: none; }
+      @media (max-width: 430px) { [data-action="restart"] span { display: none; } }
+      @media (max-width: 340px) { gap: 3px; margin-inline: 0; }
+    }
+    .ht-table { padding: 14px clamp(10px, 3vw, 18px) 18px; }
+    .ht-seat {
+      flex-direction: column;
+      text-align: center;
+      padding: .32em .22em;
+      gap: 4px;
+      svg { width: clamp(32px, 10vw, 44px); }
+    }
+    .ht-seat-top { justify-content: center; }
+    .ht-compass { --w: clamp(40px, 12vw, 52px); }
+    .ht-center { min-height: 176px; gap: .38em; }
+    .ht-self { margin: .8em 0 .95em; }
+    [data-hand] { --w: clamp(50px, 14.5vw, 72px); }
+    .cg-index { font-size: calc(var(--w) * .275); }
+    .cg-index svg { width: 103%; }
+    .ht-last-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+
+  // 矮屏将四个牌位并排，保留姓名与领牌提示。
+  @media (max-height: 760px) and (max-width: 665px), (max-height: 580px) {
+    .ht-compass {
+      grid-template-areas: "w n e s";
+      grid-template-columns: repeat(4, calc(var(--w) + 6px));
+      gap: 8px;
+    }
+  }
+
+  @media (min-width: 666px) and (max-height: 840px) {
+    &:not([data-expanded]) {
+      .ht-table { padding-block: 14px; }
+      .ht-center { min-height: 0; }
+      .ht-compass {
+        --w: 52px;
+        grid-template-areas: "w n e s";
+        grid-template-columns: repeat(4, 60px);
+      }
+      [data-hand] { --w: clamp(60px, 10svh, 84px); }
+    }
+  }
+}
